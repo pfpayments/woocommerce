@@ -3,7 +3,7 @@ Contributors: PostFinance Ltd
 Tags: payment, PostFinance Checkout, e-commerce, invoice, psp
 Requires at least: 6.0
 Tested up to: 7.1.2
-Stable tag: 3.4.10
+Stable tag: 3.4.11
 License: Apache-2.0
 License URI: http://www.apache.org/licenses/LICENSE-2.0
 
@@ -81,7 +81,7 @@ Benefit from the following features when you use Checkout:
 * Get started
 
 == Links to instructions/tutorials ==
-[here](https://plugin-documentation.postfinance-checkout.ch/pfpayments/woocommerce/3.4.10/docs/en/documentation.html).
+[here](https://plugin-documentation.postfinance-checkout.ch/pfpayments/woocommerce/3.4.11/docs/en/documentation.html).
 
 == About us ==
 PostFinance is one of Switzerland’s leading financial institutions and is a reliable financial partner for around 2.5 million private and business customers. We offer our customers fresh solutions and smart innovations.
@@ -134,9 +134,9 @@ Enquiries about our terms of use can be made on the PostFinance Checkout terms o
 == Changelog ==
 Initial release with multilingual readme integration.
 
-= 3.4.10 - October 15 2026 =
-- [BugFix] Fixed fatal error during the plugin update when updating from 3.4.7 or older
+= 3.4.11 - October 29th 2026 =
+- [BugFix] Fixed error with potential attack vector leading to too many requests error and api user suspension
 - [Tested Against] PHP 8.4.27
-- [Tested Against] Wordpress 7.1.2
+- [Tested Against] Wordpress 7.1.4
 - [Tested Against] Woocommerce 11.2.1
 - [Tested Against] PHP SDK 4.9.2

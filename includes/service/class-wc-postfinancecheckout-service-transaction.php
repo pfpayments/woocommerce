@@ -885,6 +885,8 @@ class WC_PostFinanceCheckout_Service_Transaction extends WC_PostFinanceCheckout_
 	 */
 	protected function create_transaction_from_session() {
 
+		$this->enforce_session_transaction_rate_limit();
+
 		$space_id = get_option( WooCommerce_PostFinanceCheckout::POSTFINANCECHECKOUT_CK_SPACE_ID );
 		$create_transaction = new \PostFinanceCheckout\Sdk\Model\TransactionCreate();
 		$create_transaction->setCustomersPresence( \PostFinanceCheckout\Sdk\Model\CustomersPresence::VIRTUAL_PRESENT );
@@ -904,6 +906,71 @@ class WC_PostFinanceCheckout_Service_Transaction extends WC_PostFinanceCheckout_
 
 		$this->store_transaction_ids_in_session( $transaction );
 		return $transaction;
+	}
+
+	/**
+	 * Limits how many times a single client can hit the session-bound transaction AJAX
+	 * endpoints (used by the Blocks checkout to create, read and update order-less
+	 * transactions) in a short time window.
+	 *
+	 * The payment widget (iframe/lightbox) cannot be displayed without a transaction existing
+	 * first, so these endpoints are reachable unauthenticated (`wp_ajax_nopriv_*`) and are
+	 * guarded only by a nonce. That nonce is bound to the current session id, not to a single
+	 * use, so once harvested it can be replayed for its entire lifetime (up to 24h) to drive
+	 * unlimited transaction/create, transaction/read and transaction/update calls against the
+	 * portal. This throttle caps that per session - falling back to per IP for requests that
+	 * carry no session - regardless of how many times the nonce itself is replayed.
+	 *
+	 * This is called on every hit to those AJAX actions (e.g. get_possible_payment_methods_for_cart()
+	 * runs on every checkout render), so the default is deliberately generous: it only needs to
+	 * stop a sustained scripted flood, not organic variance from reloads, retries, or several
+	 * real shoppers sharing one apparent IP behind a proxy/CDN.
+	 *
+	 * @throws Exception Exception if the client has exceeded the allowed request rate.
+	 */
+	public function enforce_session_transaction_rate_limit() {
+		$transient_key = 'wc_postfinancecheckout_tx_rl_' . $this->get_rate_limit_client_key();
+		$attempts = (int) get_transient( $transient_key );
+
+		$max_attempts = (int) apply_filters( 'wc_postfinancecheckout_transaction_rate_limit_max_attempts', 300 );
+		$window = (int) apply_filters( 'wc_postfinancecheckout_transaction_rate_limit_window', 5 * MINUTE_IN_SECONDS );
+
+		if ( $attempts >= $max_attempts ) {
+			WooCommerce_PostFinanceCheckout::instance()->log(
+				__CLASS__ . ' : ' . __FUNCTION__ . ' : ' . __LINE__ . ' : transaction AJAX rate limit exceeded for client key ' . $this->get_rate_limit_client_key(),
+				WC_Log_Levels::WARNING
+			);
+			throw new Exception( esc_html__( 'Too many payment session requests. Please wait a moment and try again.', 'woo-postfinancecheckout' ) );
+		}
+
+		set_transient( $transient_key, $attempts + 1, $window );
+	}
+
+	/**
+	 * Builds the identifier used to bucket rate-limited transaction AJAX requests.
+	 *
+	 * Prefers the WooCommerce session id - the same identifier the Blocks AJAX nonce is bound
+	 * to in WC_PostFinanceCheckout_Blocks_Support::get_nonce_action() - so the limit tracks the
+	 * same "client" the nonce binding already targets, falling back to the IP address when no
+	 * session is available.
+	 *
+	 * @return string
+	 */
+	protected function get_rate_limit_client_key() {
+		if ( function_exists( 'WC' ) && WC()->session ) {
+			$session_id = (string) WC()->session->get_customer_id();
+			if ( '' !== $session_id ) {
+				return 'session_' . $session_id;
+			}
+		}
+
+		$ip_address = '';
+		if ( class_exists( 'WC_Geolocation' ) ) {
+			$ip_address = WC_Geolocation::get_ip_address();
+		} elseif ( ! empty( $_SERVER['REMOTE_ADDR'] ) ) {
+			$ip_address = sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ); //phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		}
+		return 'ip_' . md5( $ip_address );
 	}
 
 	/**

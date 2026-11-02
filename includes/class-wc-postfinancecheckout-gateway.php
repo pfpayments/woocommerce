@@ -376,7 +376,7 @@ class WC_PostFinanceCheckout_Gateway extends WC_Payment_Gateway {
 			// Handle "order pay" endpoint.
 			if ( apply_filters( 'wc_postfinancecheckout_is_order_pay_endpoint', is_checkout_pay_page() ) ) {
 				$order = WC_Order_Factory::get_order( $wp->query_vars['order-pay'] ?? 0 );
-				if ( ! $order ) {
+				if ( ! $order || ! $this->order_pay_request_is_authorized( $order ) ) {
 					return false;
 				}
 				$possible_methods = $this->get_safe_possible_payment_methods_for_order( $order );
@@ -408,6 +408,30 @@ class WC_PostFinanceCheckout_Gateway extends WC_Payment_Gateway {
 		} finally {
 			$checking = false;
 		}
+	}
+
+	/**
+	 * Verifies that the current request actually has access to the given order.
+	 *
+	 * `$wp->query_vars['order-pay']` is populated purely from the `/checkout/order-pay/{id}/` URL
+	 * structure, independent of whether the request also carries that order's key - WooCommerce core
+	 * only renders the pay-for-order form (and so calls get_available_payment_gateways(), which calls
+	 * is_available()/payment_fields() on every registered gateway) after validating the key itself in
+	 * WC_Shortcode_Checkout::order_pay(). This gateway re-derives the order from the same query var
+	 * independently in several places, so it must not assume that gating already happened upstream;
+	 * without its own check here, anything that ends up invoking those methods for an order-pay URL
+	 * would create/update a transaction tied to an order the requester may not own, using nothing but
+	 * a guessable, sequential order ID.
+	 *
+	 * @param WC_Order $order order.
+	 * @return bool
+	 */
+	protected function order_pay_request_is_authorized( WC_Order $order ) {
+		$order_key = isset( $_GET['key'] ) && is_string( $_GET['key'] ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : ''; //phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( '' !== $order_key && hash_equals( $order->get_order_key(), $order_key ) ) {
+			return true;
+		}
+		return $order->get_user_id() && get_current_user_id() === $order->get_user_id();
 	}
 
 	/**
@@ -508,7 +532,7 @@ class WC_PostFinanceCheckout_Gateway extends WC_Payment_Gateway {
 			if ( apply_filters( 'wc_postfinancecheckout_is_order_pay_endpoint', is_checkout_pay_page() ) ) { //phpcs:ignore
 				global $wp;
 				$order = WC_Order_Factory::get_order( $wp->query_vars['order-pay'] );
-				if ( ! $order ) {
+				if ( ! $order || ! $this->order_pay_request_is_authorized( $order ) ) {
 					return false;
 				}
 				$transaction = $transaction_service->get_transaction_from_order( $order );
@@ -549,7 +573,7 @@ class WC_PostFinanceCheckout_Gateway extends WC_Payment_Gateway {
 		if ( apply_filters( 'wc_postfinancecheckout_is_order_pay_endpoint', is_checkout_pay_page() ) ) { //phpcs:ignore
 			global $wp;
 			$order = WC_Order_Factory::get_order( $wp->query_vars['order-pay'] );
-			if ( ! $order ) {
+			if ( ! $order || ! $this->order_pay_request_is_authorized( $order ) ) {
 				return false;
 			}
 			$transaction = $transaction_service->get_transaction_from_order( $order );

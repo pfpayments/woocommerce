@@ -56,7 +56,7 @@ final class WC_PostFinanceCheckout_Blocks_Support extends AbstractPaymentMethodT
 	 */
 	public function get_payment_method_script_handles() {
 		$dependencies = array();
-		$version = '3.4.10';
+		$version = '3.4.11';
 		$asset_file = WooCommerce_PostFinanceCheckout::instance()->plugin_path() . '/assets/js/frontend/blocks/build/index.asset.php';
 
 		if ( file_exists( $asset_file ) ) {
@@ -81,7 +81,7 @@ final class WC_PostFinanceCheckout_Blocks_Support extends AbstractPaymentMethodT
 			'WooCommerce_PostFinanceCheckout_blocks_support',
 			'postfinancecheckout_block_params',
 			array(
-				'postfinancecheckout_nonce' => wp_create_nonce( 'postfinancecheckout_nonce_block' ),
+				'postfinancecheckout_nonce' => wp_create_nonce( self::get_nonce_action() ),
 				'i18n' => array(
 					'loading' => __( 'Loading payment method...', 'woo-postfinancecheckout' ),
 					'load_error' => __( 'Unable to load this payment method. Please refresh the page and try again.', 'woo-postfinancecheckout' ),
@@ -91,6 +91,26 @@ final class WC_PostFinanceCheckout_Blocks_Support extends AbstractPaymentMethodT
 		);
 
 		return array( 'WooCommerce_PostFinanceCheckout_blocks_support' );
+	}
+
+	/**
+	 * Builds the nonce action used to secure the Blocks AJAX endpoints below.
+	 *
+	 * Binding the action to the current WooCommerce session's customer id prevents a nonce
+	 * harvested from one page load from being replayed against arbitrarily many forged
+	 * sessions. For guests, a plain action-only nonce is identical for every visitor within
+	 * the same tick, which previously let it be grabbed once and reused to script unlimited
+	 * calls to get_payment_methods_json() (and the order-less transaction creation it
+	 * triggers) from sessions that never actually went on to place an order.
+	 *
+	 * @return string
+	 */
+	private static function get_nonce_action() {
+		$session_id = '';
+		if ( function_exists( 'WC' ) && WC()->session ) {
+			$session_id = (string) WC()->session->get_customer_id();
+		}
+		return 'postfinancecheckout_nonce_block_' . $session_id;
 	}
 
 	/**
@@ -179,11 +199,34 @@ final class WC_PostFinanceCheckout_Blocks_Support extends AbstractPaymentMethodT
 	 * @return void
 	 */
 	public static function get_payment_methods_json() {
-		if ( ! isset( $_POST['postfinancecheckout_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['postfinancecheckout_nonce'] ) ), 'postfinancecheckout_nonce_block' ) ) {  //phpcs:ignore
+		if ( ! isset( $_POST['postfinancecheckout_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['postfinancecheckout_nonce'] ) ), self::get_nonce_action() ) ) {  //phpcs:ignore
 			wp_send_json_error( 'Invalid request: missing nonce value', 403 );
+		}
+		if ( ! self::enforce_rate_limit() ) {
+			return;
 		}
 		$payment_methods = self::get_payment_methods();
 		wp_send_json( $payment_methods );
+	}
+
+	/**
+	 * Throttles this nopriv-reachable AJAX endpoint so a harvested-but-valid nonce can't be
+	 * replayed for its entire lifetime to script unlimited transaction/create, transaction/read
+	 * and transaction/update calls. See
+	 * WC_PostFinanceCheckout_Service_Transaction::enforce_session_transaction_rate_limit() for
+	 * the throttle itself; this just adapts it to the AJAX error-response contract.
+	 *
+	 * @return bool False (after already sending the JSON error response) if the caller has
+	 *              exceeded the allowed rate, true if the request may proceed.
+	 */
+	private static function enforce_rate_limit() {
+		try {
+			WC_PostFinanceCheckout_Service_Transaction::instance()->enforce_session_transaction_rate_limit();
+			return true;
+		} catch ( Exception $e ) {
+			wp_send_json_error( $e->getMessage(), 429 );
+			return false;
+		}
 	}
 
 	/**
@@ -197,8 +240,11 @@ final class WC_PostFinanceCheckout_Blocks_Support extends AbstractPaymentMethodT
 	 */
 	public static function is_payment_method_available() {
 
-		if ( ! isset( $_POST['postfinancecheckout_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['postfinancecheckout_nonce'] ) ), 'postfinancecheckout_nonce_block' ) ) {  //phpcs:ignore
+		if ( ! isset( $_POST['postfinancecheckout_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['postfinancecheckout_nonce'] ) ), self::get_nonce_action() ) ) {  //phpcs:ignore
 			wp_send_json_error( 'Invalid nonce', 403 );
+		}
+		if ( ! self::enforce_rate_limit() ) {
+			return;
 		}
 
 		if ( empty( $_POST['payment_method'] ) || empty( $_POST['configuration_id'] ) ) { //phpcs:ignore

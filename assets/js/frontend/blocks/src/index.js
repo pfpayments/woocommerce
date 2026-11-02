@@ -74,16 +74,41 @@ const registerPaymentMethods = async (paymentMethods) => {
     });
 };
 
-const initPaymentMethods = async () => {
-    try {
-        const paymentMethods = await fetchPaymentMethods({ updateTransaction: true, enqueuePortalScripts: true });
-        registerPaymentMethods(paymentMethods);
-    } catch (error) {
-        console.error('Error initializing payment methods:', error);
-    }
+// Guards against overlapping/looping payment-method syncs. Without this, every Store API
+// batch call that looks like a customer/cart update (one per field edit, coupon, gift card,
+// etc.) would fire its own uncoalesced round trip to the backend - and, because registering
+// updated payment methods can itself cause the Checkout block to resync a moment later, that
+// resync can re-trigger this same handler and create a self-sustaining loop. isSyncing covers
+// the fetch itself; the extra cooldown after it finishes absorbs that immediate echo.
+let isSyncingPaymentMethods = false;
+const SYNC_COOLDOWN_MS = 1000;
+
+const syncPaymentMethods = async (run) => {
+	if (isSyncingPaymentMethods) {
+		return;
+	}
+	isSyncingPaymentMethods = true;
+	try {
+		await run();
+	} finally {
+		setTimeout(() => {
+			isSyncingPaymentMethods = false;
+		}, SYNC_COOLDOWN_MS);
+	}
 };
 
-const updateMethodList = async (options = {}) => {
+const initPaymentMethods = async () => {
+	await syncPaymentMethods(async () => {
+		try {
+			const paymentMethods = await fetchPaymentMethods({ updateTransaction: true, enqueuePortalScripts: true });
+			registerPaymentMethods(paymentMethods);
+		} catch (error) {
+			console.error('Error initializing payment methods:', error);
+		}
+	});
+};
+
+const runMethodListUpdate = (options) => syncPaymentMethods(async () => {
 	try {
 		const paymentMethods = await fetchPaymentMethods(options);
 		const activePaymentMethods = getPaymentMethods();
@@ -101,6 +126,18 @@ const updateMethodList = async (options = {}) => {
 	} catch (error) {
 	    console.error("Error handling batch response:", error);
 	}
+});
+
+// Debounces bursts of triggers (e.g. one customer-data sync per field edit while filling in
+// an address) into a single request, instead of one API round trip per trigger.
+let updateDebounceTimer = null;
+const UPDATE_DEBOUNCE_MS = 600;
+
+const updateMethodList = (options = {}) => {
+	clearTimeout(updateDebounceTimer);
+	updateDebounceTimer = setTimeout(() => {
+		runMethodListUpdate(options);
+	}, UPDATE_DEBOUNCE_MS);
 }
 
 function getFormData() {
@@ -162,7 +199,7 @@ if (document.body.classList.contains('woocommerce-checkout') &&
             const response = await originalFetch(...args);
 
             const url = args[0];
-            if (typeof url === "string" && url.includes("/wc/store/v1/batch")) {
+            if (typeof url === "string" && url.includes("/wc/store/v1/batch") && !isSyncingPaymentMethods) {
                 const requestBody = args[1]?.body ? JSON.parse(args[1].body) : null;
                 if (requestBody && requestBody.requests && Array.isArray(requestBody.requests)) {
                     if (requestBody.requests.some(r => r.path === "/wc/store/v1/cart/update-customer")) {

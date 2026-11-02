@@ -21,11 +21,27 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@woocommerce/eslint-plugin": "^2.2.0",
-    "@wordpress/scripts": "^25.3.0"
+    "@woocommerce/eslint-plugin": "^4.0.0",
+    "@wordpress/scripts": "^37.0.0"
   },
   "dependencies": {
     "react": "^18.2.0",
     "util": "^0.12.5"
+  },
+  "overrides": {
+    "@wordpress/scripts": {
+      "markdownlint-cli": {
+        "js-yaml": "^5.5.0",
+        "smol-toml": "^1.9.1",
+        "markdownlint": {
+          "micromark-extension-math": {
+            "katex": "^0.19.1"
+          }
+        }
+      },
+      "copy-webpack-plugin": {
+        "serialize-javascript": "^7.1.4"
+      }
+    }
   }
 }
