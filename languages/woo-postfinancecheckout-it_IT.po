@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PostFinance Checkout\n"
+"Project-Id-Version: postfinancecheckout\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-11-30 16:16+0100\n"
 "PO-Revision-Date: 2021-11-30 16:16+0100\n"
@@ -45,8 +45,8 @@ msgid "Woocommerce %s+ is required. (You're running version %s)"
 msgstr "È necessario Woocommerce %s+. (Si sta utilizzando la versione %s)"
 
 #: includes/class-wc-postfinancecheckout-migration.php:116
-msgid "Could not activate plugin PostFinance Checkout."
-msgstr "Impossibile attivare il plugin PostFinance Checkout."
+msgid "Could not activate plugin postfinancecheckout."
+msgstr "Impossibile attivare il plugin postfinancecheckout."
 
 #: includes/class-wc-postfinancecheckout-migration.php:118
 msgid "Please check the following requirements before activating:"
@@ -151,14 +151,15 @@ msgstr "Fattura"
 #: includes/admin/class-wc-postfinancecheckout-admin-document.php:155
 msgid "Packing Slip"
 msgstr "Foglio di imballaggio"
-
 #: includes/admin/class-wc-postfinancecheckout-admin-document.php:95
+#: includes/admin/class-wc-postfinancecheckout-admin-document.php:93
+
 msgid "postfinancecheckout Documents"
 msgstr "postfinancecheckout Documenti"
 
 #: includes/admin/class-wc-postfinancecheckout-admin-document.php:202
-msgid "Could not fetch the document from PostFinance Checkout."
-msgstr "Impossibile recuperare il documento da PostFinance Checkout."
+msgid "Could not fetch the document from postfinancecheckout."
+msgstr "Impossibile recuperare il documento da postfinancecheckout."
 
 #: includes/admin/class-wc-postfinancecheckout-admin.php:133
 msgid "There is a completion/void in progress."
@@ -198,8 +199,8 @@ msgstr "Impostazioni"
 
 #: includes/admin/class-wc-postfinancecheckout-admin.php:256
 #: includes/admin/class-wc-postfinancecheckout-admin.php:267
-msgid "Send attribute to PostFinance Checkout"
-msgstr "Inviare l'attributo a PostFinance Checkout."
+msgid "Send attribute to postfinancecheckout"
+msgstr "Inviare l'attributo a postfinancecheckout."
 
 #: includes/admin/class-wc-postfinancecheckout-admin-refund.php:60
 msgid "There is a refund in progress."
@@ -326,42 +327,51 @@ msgid "Transaction"
 msgstr "Transazione"
 
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:116
-msgid "View in PostFinance Checkout"
-msgstr "Vista in PostFinance Checkout"
-
+msgid "View in postfinancecheckout"
+msgstr "Vista in postfinancecheckout"
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:162
+#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
+
 msgid "Authorized"
 msgstr "Autorizzato"
-
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:164
+#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
+
 msgid "Completed"
 msgstr "Completato"
-
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:166
+#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
+
 msgid "Confirmed"
 msgstr "Confermato"
-
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:168
+#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
+
 msgid "Decline"
 msgstr "Declino"
-
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:170
+#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
+
 msgid "Failed"
 msgstr "Fallito"
-
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:172
+#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
+
 msgid "Fulfill"
 msgstr "Adempiere"
-
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:174
+#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
+
 msgid "Pending"
 msgstr "In attesa"
-
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:176
+#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
+
 msgid "Processing"
 msgstr "In elaborazione"
-
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:178
+#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
+
 msgid "Voided"
 msgstr "Annullato"
 
@@ -392,8 +402,9 @@ msgstr "Controllare le credenziali e concedere all'utente dell'applicazione i di
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:149
 msgid "Sign Up"
 msgstr "Iscriviti"
-
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:155
+#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:59
+
 msgid "General Settings"
 msgstr "Impostazioni generali"
 
@@ -526,28 +537,28 @@ msgstr "Vista"
 
 #: views/admin-notices/round-subtotal-warning.php:15
 msgid ""
-"The PostFinance Checkout payment method are not available, if the taxes are rounded at "
+"The postfinancecheckout payment method are not available, if the taxes are rounded at "
 "subtotal level. Please disable the 'Round tax at subtotal level, instead of "
-"rounding per line' in the tax settings to enable the PostFinance Checkout payment methods."
-msgstr "Il metodo di pagamento PostFinance Checkout non è disponibile se le imposte sono arrotondate "
-"a livello di subtotale. Per abilitare i metodi di pagamento PostFinance Checkout, disattivare l'opzione 'Arrotondamento delle imposte a livello di subtotale, invece di "
-"arrotondamento per riga nelle impostazioni delle imposte per abilitare i metodi di pagamento PostFinance Checkout."
+"rounding per line' in the tax settings to enable the postfinancecheckout payment methods."
+msgstr "Il metodo di pagamento postfinancecheckout non è disponibile se le imposte sono arrotondate "
+"a livello di subtotale. Per abilitare i metodi di pagamento postfinancecheckout, disattivare l'opzione 'Arrotondamento delle imposte a livello di subtotale, invece di "
+"arrotondamento per riga nelle impostazioni delle imposte per abilitare i metodi di pagamento postfinancecheckout."
 
 #: views/admin-notices/migration-failed.php:15
-msgid "There was an issue executing the migration for PostFinance Checkout."
-msgstr "Si è verificato un problema nell'esecuzione della migrazione per PostFinance Checkout."
+msgid "There was an issue executing the migration for postfinancecheckout."
+msgstr "Si è verificato un problema nell'esecuzione della migrazione per postfinancecheckout."
 
 #: views/admin-notices/plugin-deactivated.php:14
-msgid "PostFinance Checkout deactivated because it depends on WooCommerce."
-msgstr "PostFinance Checkout disattivato perché dipende da WooCommerce."
+msgid "postfinancecheckout deactivated because it depends on WooCommerce."
+msgstr "postfinancecheckout disattivato perché dipende da WooCommerce."
 
 #. Name of the plugin
-msgid "PostFinance Checkout"
-msgstr "PostFinance Checkout"
+msgid "postfinancecheckout"
+msgstr "postfinancecheckout"
 
 #. Description of the plugin
-msgid "Process WooCommerce payments with PostFinance Checkout."
-msgstr "Elaborare i pagamenti WooCommerce con PostFinance Checkout."
+msgid "Process WooCommerce payments with postfinancecheckout."
+msgstr "Elaborare i pagamenti WooCommerce con postfinancecheckout."
 
 #. URI of the plugin
 msgid "https://wordpress.org/plugins/woo-postfinancecheckout"
@@ -611,8 +622,8 @@ msgid "Integration Options"
 msgstr "Opzioni di integrazione"
 
 #: views/admin-notices/round-subtotal-warning.php:15
-msgid "The PostFinance Checkout payment methods are not available, if the taxes are rounded at subtotal level. Please disable the 'Round tax at subtotal level, instead of rounding per line' in the tax settings to enable the PostFinance Checkout payment methods."
-msgstr "I metodi di pagamento PostFinance Checkout non sono disponibili se le imposte sono arrotondate a livello di subtotale. Per abilitare i metodi di pagamento PostFinance Checkout, disattivare l'opzione “Arrotonda le imposte a livello di subtotale, invece di arrotondare per riga” nelle impostazioni delle imposte."
+msgid "The postfinancecheckout payment methods are not available, if the taxes are rounded at subtotal level. Please disable the 'Round tax at subtotal level, instead of rounding per line' in the tax settings to enable the postfinancecheckout payment methods."
+msgstr "I metodi di pagamento postfinancecheckout non sono disponibili se le imposte sono arrotondate a livello di subtotale. Per abilitare i metodi di pagamento postfinancecheckout, disattivare l'opzione “Arrotonda le imposte a livello di subtotale, invece di arrotondare per riga” nelle impostazioni delle imposte."
 
 #: woocommerce-postfinancecheckout.php:296
 msgctxt "Order status"
@@ -642,10 +653,10 @@ msgstr[0] "In attesa <span class=\"count\">(%s)</span>"
 msgstr[1] "In attesa <span class=\"count\">(%s)</span>"
 
 #: woocommerce-postfinancecheckout.php:271
-msgid "PostFinance Checkout Processing <span class=\"count\">(%s)</span>"
-msgid_plural "PostFinance Checkout Processing <span class=\"count\">(%s)</span>"
-msgstr[0] "Elaborazione di PostFinance Checkout <span class=\"count\">(%s)</span>"
-msgstr[1] "Elaborazione di PostFinance Checkout <span class=\"count\">(%s)</span>"
+msgid "postfinancecheckout Processing <span class=\"count\">(%s)</span>"
+msgid_plural "postfinancecheckout Processing <span class=\"count\">(%s)</span>"
+msgstr[0] "Elaborazione di postfinancecheckout <span class=\"count\">(%s)</span>"
+msgstr[1] "Elaborazione di postfinancecheckout <span class=\"count\">(%s)</span>"
 
 #: includes/class-wc-postfinancecheckout-cron.php:31
 msgid "Every Five Minutes"
@@ -654,12 +665,14 @@ msgstr "Ogni cinque minuti"
 #: includes/class-wc-postfinancecheckout-gateway.php:149
 msgid "Description"
 msgstr "Descrizione"
-
 #: includes/class-wc-postfinancecheckout-gateway.php:143
+#: includes/class-wc-postfinancecheckout-zero-gateway.php:36
+
 msgid "Title"
 msgstr "Titolo"
-
 #: includes/class-wc-postfinancecheckout-gateway.php:137
+#: includes/class-wc-postfinancecheckout-zero-gateway.php:30
+
 msgid "Enable/Disable"
 msgstr "Abilitazione/Disabilitazione"
 
@@ -669,16 +682,12 @@ msgstr "Installare l'estensione PHP cUrl o assicurarsi che la funzione 'stream_s
 
 #: includes/admin/class-wc-postfinancecheckout-admin.php:262
 #: includes/admin/class-wc-postfinancecheckout-admin.php:270
-msgid "Should this product attribute be sent to PostFinance Checkout as line item attribute?"
-msgstr "Deve questo attributo del prodotto essere inviato a PostFinance Checkout come attributo della voce?"
-
-#: includes/admin/class-wc-postfinancecheckout-admin-document.php:93
-msgid "PostFinance Checkout Documents"
-msgstr "Documenti PostFinance Checkout"
+msgid "Should this product attribute be sent to postfinancecheckout as line item attribute?"
+msgstr "Deve questo attributo del prodotto essere inviato a postfinancecheckout come attributo della voce?"
 
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:43
-msgid "PostFinance Checkout Transaction"
-msgstr "PostFinance Checkout Transazione"
+msgid "postfinancecheckout Transaction"
+msgstr "postfinancecheckout Transazione"
 
 #: includes/class-wc-postfinancecheckout-gateway.php:143
 #: includes/admin/class-wc-postfinancecheckout-admin-notices.php:104
@@ -698,12 +707,14 @@ msgstr "Fattura saldata"
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:360
 msgid "Order Status Settings"
 msgstr "Impostazioni dello stato dell'ordine"
-
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:363
+#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:397
+
 msgid "Map WooCommerce Order Statuses to PostFinanceCheckout Transaction Statuses to ensure seamless integration and consistent order tracking across both platforms."
 msgstr "Mappa gli stati degli ordini WooCommerce con gli stati delle transazioni PostFinanceCheckout. Questo aiuterà a sincronizzare lo stato degli ordini tra il tuo negozio WooCommerce e PostFinanceCheckout."
-
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:379
+#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:418
+
 msgid "Set a custom WooCommerce order status to be applied automatically when a transaction is in the %s state."
 msgstr "Stato in cui entra l'ordine quando la transazione è nello stato %s."
 
@@ -712,48 +723,12 @@ msgid "Create"
 msgstr "Crea"
 
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
-msgid "Pending"
-msgstr "In sospeso"
-
-#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
 msgid "Pending payment"
 msgstr "In sospeso"
 
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
-msgid "Confirmed"
-msgstr "Confermato"
-
-#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
-msgid "Processing"
-msgstr "In elaborazione"
-
-#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
-msgid "Failed"
-msgstr "Non riuscito"
-
-#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
-msgid "Authorized"
-msgstr "Autorizzato"
-
-#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
-msgid "Completed"
-msgstr "Completato"
-
-#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
 msgid "On hold"
 msgstr "In attesa"
-
-#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
-msgid "Fulfill"
-msgstr "Consegna"
-
-#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
-msgid "Decline"
-msgstr "Rifiuta"
-
-#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
-msgid "Voided"
-msgstr "Annullato"
 
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:374
 msgid "On Hold"
@@ -783,10 +758,6 @@ msgstr "Impossibile eliminare: questo stato è attualmente in uso."
 msgid "Deleted successfully"
 msgstr "Eliminato con successo"
 
-#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:59
-msgid "General Settings"
-msgstr "Impostazioni generali"
-
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:60
 msgid "Order Statuses Settings"
 msgstr "Impostazioni degli stati dell'ordine"
@@ -798,14 +769,6 @@ msgstr "Stato dell'ordine"
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:61
 msgid "Order Status"
 msgstr "Stati dell'ordine"
-
-#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:397
-msgid "Map WooCommerce Order Statuses to PostFinanceCheckout Transaction Statuses to ensure seamless integration and consistent order tracking across both platforms."
-msgstr "Mappa gli stati dell'ordine WooCommerce agli stati della transazione PostFinanceCheckout. Questo aiuterà a sincronizzare lo stato degli ordini tra il tuo negozio WooCommerce e PostFinanceCheckout."
-
-#: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:418
-msgid "Set a custom WooCommerce order status to be applied automatically when a transaction is in the %s state."
-msgstr "Stato in cui entra l'ordine quando la transazione è nello stato %s."
 
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:453
 msgid "Status key"
@@ -875,17 +838,9 @@ msgstr "Nessun pagamento richiesto"
 msgid "Used when order total is zero."
 msgstr "Utilizzato quando il totale dell’ordine è pari a zero."
 
-#: includes/class-wc-postfinancecheckout-zero-gateway.php:30
-msgid "Enable/Disable"
-msgstr "Abilita/Disabilita"
-
 #: includes/class-wc-postfinancecheckout-zero-gateway.php:32
 msgid "Enable No Payment Required Gateway"
 msgstr "Abilita gateway « Nessun pagamento richiesto »"
-
-#: includes/class-wc-postfinancecheckout-zero-gateway.php:36
-msgid "Title"
-msgstr "Titolo"
 
 #: includes/class-wc-postfinancecheckout-zero-gateway.php:38
 msgid "This controls the title seen by the customer during checkout."
@@ -904,16 +859,16 @@ msgid "The token space and the configured space are not equal."
 msgstr "Lo spazio del token e lo spazio configurato non coincidono."
 
 #: includes/class-wc-postfinancecheckout-subscription-gateway.php:152
-msgid "The PostFinance Checkout Space Id value is required."
-msgstr "Il valore PostFinance Checkout Space Id è obbligatorio."
+msgid "The postfinancecheckout Space Id value is required."
+msgstr "Il valore postfinancecheckout Space Id è obbligatorio."
 
 #: includes/class-wc-postfinancecheckout-subscription-gateway.php:154
-msgid "The PostFinance Checkout Space Id needs to be in the same space as configured in the main configuration."
-msgstr "PostFinance Checkout Space Id deve trovarsi nello stesso spazio configurato nella configurazione principale."
+msgid "The postfinancecheckout Space Id needs to be in the same space as configured in the main configuration."
+msgstr "postfinancecheckout Space Id deve trovarsi nello stesso spazio configurato nella configurazione principale."
 
 #: includes/class-wc-postfinancecheckout-subscription-gateway.php:157
-msgid "The PostFinance Checkout Token Id value is required."
-msgstr "Il valore PostFinance Checkout Token Id è obbligatorio."
+msgid "The postfinancecheckout Token Id value is required."
+msgstr "Il valore postfinancecheckout Token Id è obbligatorio."
 
 #: includes/class-wc-postfinancecheckout-subscription-gateway.php:232
 msgid "No Space Id is found."
@@ -964,8 +919,8 @@ msgid "Choose which WooCommerce order status should be used for each PostFinance
 msgstr "Scegli quale stato ordine di WooCommerce deve essere utilizzato per ciascuno stato di transazione PostFinanceCheckout."
 
 #: views/admin-notices/subscription-plugin-deactivate.php:11
-msgid "PostFinance Checkout Subscription plugin has been deactivated because subscriptions are now handled directly by the PostFinance Checkout plugin. You can safely remove the old plugin"
-msgstr "Il plugin PostFinance Checkout Subscription è stato disattivato perché gli abbonamenti sono ora gestiti direttamente dal plugin PostFinance Checkout. Puoi rimuovere tranquillamente il vecchio plugin."
+msgid "postfinancecheckout Subscription plugin has been deactivated because subscriptions are now handled directly by the postfinancecheckout plugin. You can safely remove the old plugin"
+msgstr "Il plugin postfinancecheckout Subscription è stato disattivato perché gli abbonamenti sono ora gestiti direttamente dal plugin postfinancecheckout. Puoi rimuovere tranquillamente il vecchio plugin."
 
 #: includes/class-wc-postfinancecheckout-blocks-support.php:67
 msgid "Loading payment method..."

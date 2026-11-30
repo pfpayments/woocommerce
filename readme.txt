@@ -1,9 +1,9 @@
-=== PostFinance Checkout for Woocommerce ===
+=== postfinancecheckout for Woocommerce ===
 Contributors: PostFinance Ltd
-Tags: payment, PostFinance Checkout, e-commerce, invoice, psp
+Tags: payment, postfinancecheckout, e-commerce, invoice, psp
 Requires at least: 6.0
-Tested up to: 7.1.2
-Stable tag: 3.4.11
+Tested up to: 7.1
+Stable tag: 3.4.12
 License: Apache-2.0
 License URI: http://www.apache.org/licenses/LICENSE-2.0
 
@@ -81,7 +81,7 @@ Benefit from the following features when you use Checkout:
 * Get started
 
 == Links to instructions/tutorials ==
-[here](https://plugin-documentation.postfinance-checkout.ch/pfpayments/woocommerce/3.4.11/docs/en/documentation.html).
+[here](https://plugin-documentation.postfinance-checkout.ch/pfpayments/woocommerce/3.4.12/docs/en/documentation.html).
 
 == About us ==
 PostFinance is one of Switzerland’s leading financial institutions and is a reliable financial partner for around 2.5 million private and business customers. We offer our customers fresh solutions and smart innovations.
@@ -104,13 +104,13 @@ Twint; PostFinance; Switzerland; Checkout; Woo; WooCommerce
 This plugin includes an internal script to manage device verification within the WooCommerce store environment.
 
 == Support ==
-Support queries can be issued on the PostFinance Checkout support site.
+Support queries can be issued on the postfinancecheckout support site.
 
 == Privacy Policy ==
-Enquiries about our privacy policy can be made on the PostFinance Checkout privacy policies site.
+Enquiries about our privacy policy can be made on the postfinancecheckout privacy policies site.
 
 == Terms of use ==
-Enquiries about our terms of use can be made on the PostFinance Checkout terms of use site.
+Enquiries about our terms of use can be made on the postfinancecheckout terms of use site.
 
 == Installation ==
 **Minimum Requirements**
@@ -119,24 +119,25 @@ Enquiries about our terms of use can be made on the PostFinance Checkout terms o
 * WooCommerce 3.0.0 up to 9.8.5
 
 **Automatic installation steps**
-1. Install the plugin via **Plugins → Add New** and search for "PostFinance Checkout".
+1. Install the plugin via **Plugins → Add New** and search for "postfinancecheckout".
 2. Activate the plugin in WordPress.
-3. Set your credentials under **WooCommerce → Settings → PostFinance Checkout**.
+3. Set your credentials under **WooCommerce → Settings → postfinancecheckout**.
 4. Done — payment methods visible in checkout.
 
 **Manual installation steps**
 1. Upload files to `/wp-content/plugins/`.
 2. Activate via ‘Plugins’.
-3. Configure credentials under **WooCommerce → Settings → PostFinance Checkout**.
+3. Configure credentials under **WooCommerce → Settings → postfinancecheckout**.
 4. Payment methods appear in checkout.
 
 
 == Changelog ==
 Initial release with multilingual readme integration.
 
-= 3.4.11 - October 29th 2026 =
-- [BugFix] Fixed error with potential attack vector leading to too many requests error and api user suspension
+= 3.4.12 - Novemebr 30th 2026 =
+- [Feature] Added GDPR mode which anonomizes transactions in the portal until payment is attempted
+- [BugFix] Fixed error when address format is not in the expected data standard
 - [Tested Against] PHP 8.4.27
-- [Tested Against] Wordpress 7.1.4
-- [Tested Against] Woocommerce 11.2.1
-- [Tested Against] PHP SDK 4.9.2
+- [Tested Against] Wordpress 7.1.5
+- [Tested Against] Woocommerce 11.3.1
+- [Tested Against] PHP SDK 4.9.3

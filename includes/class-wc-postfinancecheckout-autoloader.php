@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Class WC_PostFinanceCheckout_Autoloader.
- * This is the autoloader for PostFinance Checkout classes.
+ * This is the autoloader for postfinancecheckout classes.
  *
  * @class WC_PostFinanceCheckout_Autoloader
  */

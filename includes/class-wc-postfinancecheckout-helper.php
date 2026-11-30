@@ -72,6 +72,19 @@ class WC_PostFinanceCheckout_Helper {
 	}
 
 	/**
+	 * Determine whether GDPR mode is enabled.
+	 *
+	 * When enabled, the customer's personal data is only sent to the portal
+	 * once the transaction is confirmed.
+	 *
+	 * @return bool
+	 */
+	public static function is_gdpr_mode_enabled() {
+		$enabled = get_option( WooCommerce_PostFinanceCheckout::POSTFINANCECHECKOUT_CK_GDPR_MODE, 'no' );
+		return 'yes' === apply_filters( 'postfinancecheckout_gdpr_mode_value', $enabled ); //phpcs:ignore
+	}
+
+	/**
 	 * Returns the appropriate status slug according to the selected mapping mode.
 	 *
 	 * @param string $status_slug Order status slug, with or without the `wc-` prefix.
@@ -642,7 +655,7 @@ class WC_PostFinanceCheckout_Helper {
 		$version = WC_VERSION;
 
 		$shop_version = str_replace( 'v', '', $version );
-		$plugin_version = '3.4.11';
+		$plugin_version = '3.4.12';
 		list ($major_version, $minor_version) = explode( '.', $shop_version, 3 );
 		return array(
 			self::POSTFINANCECHECKOUT_SHOP_SYSTEM => 'woocommerce',

@@ -19,6 +19,6 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <div class="error notice notice-error">
 	<p>
-		<?php esc_html_e( 'PostFinance Checkout Subscription plugin has been deactivated because subscriptions are now handled directly by the PostFinance Checkout plugin. You can safely remove the old plugin', 'woo-postfinancecheckout' ); ?>
+		<?php esc_html_e( 'postfinancecheckout Subscription plugin has been deactivated because subscriptions are now handled directly by the postfinancecheckout plugin. You can safely remove the old plugin', 'woo-postfinancecheckout' ); ?>
 	</p>
 </div>

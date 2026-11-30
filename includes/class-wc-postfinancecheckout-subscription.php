@@ -426,11 +426,11 @@ final class WC_PostFinanceCheckout_Subscription {
 				'post_meta' => array(
 					'_postfinancecheckout_subscription_space_id' => array(
 						'value' => $transaction->getLinkedSpaceId(),
-						'label' => 'PostFinance Checkout Space Id',
+						'label' => 'postfinancecheckout Space Id',
 					),
 					'_postfinancecheckout_subscription_token_id' => array(
 						'value' => $transaction->getToken()->getId(),
-						'label' => 'PostFinance Checkout Token Id',
+						'label' => 'postfinancecheckout Token Id',
 					),
 				),
 			);

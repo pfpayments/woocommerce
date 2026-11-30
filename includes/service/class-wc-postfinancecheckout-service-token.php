@@ -19,7 +19,7 @@ use PostFinanceCheckout\Sdk\Model\TokenVersion;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * This service provides functions to deal with PostFinance Checkout tokens.
+ * This service provides functions to deal with postfinancecheckout tokens.
  *
  * @class WC_PostFinanceCheckout_Service_Token
  */

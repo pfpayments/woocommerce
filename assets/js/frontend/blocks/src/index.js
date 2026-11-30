@@ -12,8 +12,8 @@ const fetchPaymentMethods = async (options = {}) => {
 	} = options;
     try {
         const formData = new URLSearchParams();
-        formData.append('action', 'whitelabelmachinename_get_payment_methods');
-        formData.append('whitelabelmachinename_nonce', window.whitelabelmachinename_block_params?.whitelabelmachinename_nonce || '');
+        formData.append('action', 'postfinancecheckout_get_payment_methods');
+        formData.append('postfinancecheckout_nonce', window.postfinancecheckout_block_params?.postfinancecheckout_nonce || '');
 
 		if (updateTransaction) {
 			formData.append('updateTransaction', '1');
@@ -179,7 +179,7 @@ function areRequiredFieldsFilled(formFields) {
 if (document.body.classList.contains('woocommerce-checkout') &&
     !document.body.classList.contains('woocommerce-order-received')) {
 	// Initial payment methods comes from backend, so we save one request
-	const dataJsonString = document.getElementById('whitelabelmachinename-payment-methods')?.getAttribute('data-json');
+	const dataJsonString = document.getElementById('postfinancecheckout-payment-methods')?.getAttribute('data-json');
 	if (dataJsonString) {
 	    try {
 	        const jsonData = JSON.parse(dataJsonString);

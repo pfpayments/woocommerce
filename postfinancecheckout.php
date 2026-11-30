@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: PostFinance Checkout
- * Plugin URI: https://wordpress.org/plugins/woo-postfinancecheckout
- * Description: Process WooCommerce payments with PostFinance Checkout.
- * Version: 3.4.11
+ * Plugin Name: postfinancecheckout
+ * Plugin URI: https://wordpress.org/plugins/woo-postfinance-checkout
+ * Description: Process WooCommerce payments with postfinancecheckout.
+ * Version: 3.4.12
  * Author: PostFinance Ltd
  * Author URI: https://postfinance.ch/en/business/products/e-commerce/postfinance-checkout-all-in-one.html
  * Text Domain: woo-postfinancecheckout
@@ -46,6 +46,7 @@ if ( ! class_exists( 'WooCommerce_PostFinanceCheckout' ) ) {
 		const POSTFINANCECHECKOUT_CK_DISABLE_PENDING_EMAIL = 'wc_postfinancecheckout_disable_pending_email';
 		const POSTFINANCECHECKOUT_CK_ENABLE_CUSTOM_STATUS_MAPPING = 'wc_postfinancecheckout_enable_custom_status_mapping';
 		const POSTFINANCECHECKOUT_CK_PENDING_DATA_MIGRATION = 'wc_postfinancecheckout_pending_data_migration';
+		const POSTFINANCECHECKOUT_CK_GDPR_MODE = 'wc_postfinancecheckout_gdpr_mode';
 		const POSTFINANCECHECKOUT_UPGRADE_VERSION = '3.1.1'; // Leave this number alone! It was a fix for a problem introduced at this version.
 		const WC_MAXIMUM_VERSION = '11.2.1';
 		const REQUIRED_WC_SUBSCRIPTION_VERSION = '2.5';
@@ -55,7 +56,7 @@ if ( ! class_exists( 'WooCommerce_PostFinanceCheckout' ) ) {
 		 *
 		 * @var string
 		 */
-		private $version = '3.4.11';
+		private $version = '3.4.12';
 
 		/**
 		 * The single instance of the class.
@@ -948,7 +949,7 @@ if ( ! class_exists( 'WooCommerce_PostFinanceCheckout' ) ) {
 					array(
 						'label' => 'Processing',
 						/* translators: %s: replaces string */
-						'label_count' => _n_noop( 'PostFinance Checkout Processing <span class="count">(%s)</span>', 'PostFinance Checkout Processing <span class="count">(%s)</span>', 'woo-postfinancecheckout' ),
+						'label_count' => _n_noop( 'postfinancecheckout Processing <span class="count">(%s)</span>', 'postfinancecheckout Processing <span class="count">(%s)</span>', 'woo-postfinancecheckout' ),
 					)
 				)
 			);
@@ -1314,31 +1315,36 @@ if ( ! class_exists( 'WooCommerce_PostFinanceCheckout' ) ) {
 		 *
 		 * @param mixed $arguments arguments.
 		 * @param mixed $key key.
-		 * @param mixed $value calue.
+		 * @param mixed $value value.
 		 * @return array
 		 */
 		public function modify_form_fields_args( $arguments, $key, $value = null ) { //phpcs:ignore
-			if ( 'billing_company' === $key ) {
-				$arguments['class'][] = 'address-field';
+			$address_field_keys = array(
+				'billing_company',
+				'billing_email',
+				'billing_phone',
+				'billing_first_name',
+				'billing_last_name',
+				'shipping_first_name',
+				'shipping_last_name',
+			);
+
+			if ( ! is_array( $arguments ) || ! in_array( $key, $address_field_keys, true ) ) {
+				return $arguments;
 			}
-			if ( 'billing_email' === $key ) {
-				$arguments['class'][] = 'address-field';
+
+			$classes = isset( $arguments['class'] ) ? $arguments['class'] : array();
+			if ( is_string( $classes ) ) {
+				$classes = preg_split( '/\s+/', $classes, -1, PREG_SPLIT_NO_EMPTY );
+			} elseif ( ! is_array( $classes ) ) {
+				$classes = array();
 			}
-			if ( 'billing_phone' === $key ) {
-				$arguments['class'][] = 'address-field';
+
+			if ( ! in_array( 'address-field', $classes, true ) ) {
+				$classes[] = 'address-field';
 			}
-			if ( 'billing_first_name' === $key ) {
-				$arguments['class'][] = 'address-field';
-			}
-			if ( 'billing_last_name' === $key ) {
-				$arguments['class'][] = 'address-field';
-			}
-			if ( 'shipping_first_name' === $key ) {
-				$arguments['class'][] = 'address-field';
-			}
-			if ( 'shipping_last_name' === $key ) {
-				$arguments['class'][] = 'address-field';
-			}
+
+			$arguments['class'] = $classes;
 
 			return $arguments;
 		}

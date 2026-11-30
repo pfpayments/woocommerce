@@ -404,7 +404,7 @@ class WC_PostFinanceCheckout_Admin {
 		<tr class="form-field form-required">
 			<th scope="row" valign="top">
 				<label for="postfinancecheckout_attribute_option_send">
-				<?php esc_html_e( 'Send attribute to PostFinance Checkout', 'woo-postfinancecheckout' ); ?>
+				<?php esc_html_e( 'Send attribute to postfinancecheckout', 'woo-postfinancecheckout' ); ?>
 				</label>
 			</th>
 			<td>
@@ -416,7 +416,7 @@ class WC_PostFinanceCheckout_Admin {
 					value="1"
 					<?php echo checked( $checked, true, false ); ?> >
 				<p class="description">
-					<?php esc_html_e( 'Should this product attribute be sent to PostFinance Checkout as line item attribute?', 'woo-postfinancecheckout' ); ?>
+					<?php esc_html_e( 'Should this product attribute be sent to postfinancecheckout as line item attribute?', 'woo-postfinancecheckout' ); ?>
 				</p>
 			</td>
 		</tr>
@@ -432,10 +432,10 @@ class WC_PostFinanceCheckout_Admin {
 				<label for="postfinancecheckout_attribute_option_send">
 					<?php wp_nonce_field( 'postfinancecheckout_attribute_option_send', 'postfinancecheckout_attribute_option_send_nonce' ); ?>
 					<input name="postfinancecheckout_attribute_option_send" id="postfinancecheckout_attribute_option_send" type="checkbox" value="1">
-					<?php esc_html_e( 'Send attribute to PostFinance Checkout', 'woo-postfinancecheckout' ); ?>
+					<?php esc_html_e( 'Send attribute to postfinancecheckout', 'woo-postfinancecheckout' ); ?>
 				</label>
 				<p class="description">
-					<?php esc_html_e( 'Should this product attribute be sent to PostFinance Checkout as line item attribute?', 'woo-postfinancecheckout' ); ?>
+					<?php esc_html_e( 'Should this product attribute be sent to postfinancecheckout as line item attribute?', 'woo-postfinancecheckout' ); ?>
 				</p>
 			</div>
 		<?php

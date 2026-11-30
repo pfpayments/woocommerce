@@ -17,7 +17,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * This entity holds data about a PostFinance Checkout payment method.
+ * This entity holds data about a postfinancecheckout payment method.
  *
  * @method int get_id()
  * @method string get_state()

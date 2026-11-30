@@ -124,7 +124,7 @@ class WC_PostFinanceCheckout_Admin_Document {
 			: 'shop_order';
 		add_meta_box(
 			'woocommerce-order-postfinancecheckout-documents',
-			__( 'PostFinance Checkout Documents', 'woo-postfinancecheckout' ),
+			__( 'postfinancecheckout Documents', 'woo-postfinancecheckout' ),
 			array(
 				__CLASS__,
 				'output',
@@ -257,7 +257,7 @@ class WC_PostFinanceCheckout_Admin_Document {
 		} catch ( Exception $e ) {
 			$message = $e->getMessage();
 			$cleaned = preg_replace( '/^\[[A-Fa-f\d\-]+\] /', '', $message );
-			wp_die( esc_html__( 'Could not fetch the document from PostFinance Checkout.', 'woo-postfinancecheckout' ) . ' ' . esc_textarea( $cleaned ) );
+			wp_die( esc_html__( 'Could not fetch the document from postfinancecheckout.', 'woo-postfinancecheckout' ) . ' ' . esc_textarea( $cleaned ) );
 		}
 
 		$refer = isset( $_GET['refer'] ) ? sanitize_key( wp_unslash( $_GET['refer'] ) ) : 0;

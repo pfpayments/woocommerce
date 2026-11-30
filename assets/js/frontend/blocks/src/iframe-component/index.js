@@ -1,8 +1,8 @@
 import React, {useEffect, useState, useCallback, useRef} from 'react';
 
-// Pre-translated server-side (see WC_WhiteLabelMachineName_Blocks_Support::get_payment_method_script_handles())
+// Pre-translated server-side (see WC_PostFinanceCheckout_Blocks_Support::get_payment_method_script_handles())
 // so these strings go through the same PHP .pot/.po pipeline as the rest of the plugin.
-const i18n = window.whitelabelmachinename_block_params?.i18n ?? {};
+const i18n = window.postfinancecheckout_block_params?.i18n ?? {};
 
 // How often we re-check for window.IframeCheckoutHandler while waiting for the
 // portal script to load (ms).
@@ -14,7 +14,7 @@ const HANDLER_POLL_TIMEOUT = 15000;
  * Turns the portal's validation errors into a single message.
  *
  * The portal sends them as an array of strings, the same shape the classic
- * checkout formats in wc_whitelabelmachinename_checkout.format_error_messages().
+ * checkout formats in wc_postfinancecheckout_checkout.format_error_messages().
  *
  * @param {Object} result The result passed to the portal's validation callback.
  * @returns {string} The joined message, or an empty string if there was none.

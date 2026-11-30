@@ -20,7 +20,7 @@ use Automattic\WooCommerce\StoreApi\SessionHandler as StoreApiSessionHandler;
 
 /**
  * Class WC_PostFinanceCheckout_Gateway.
- * This class implements the PostFinance Checkout gateways
+ * This class implements the postfinancecheckout gateways
  *
  * @class WC_PostFinanceCheckout_Gateway
  */

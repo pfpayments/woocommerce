@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Class WC_PostFinanceCheckout_Download_Helper.
- * This class provides function to download documents from PostFinance Checkout
+ * This class provides function to download documents from postfinancecheckout
  *
  * @class WC_PostFinanceCheckout_Download_Helper
  */

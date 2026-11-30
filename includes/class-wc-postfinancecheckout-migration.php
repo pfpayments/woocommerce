@@ -171,7 +171,7 @@ class WC_PostFinanceCheckout_Migration {
 					esc_html__( 'Please check the following requirements before activating: %s', 'woo-postfinancecheckout' ),
 					esc_html( $error_list )
 				),
-				esc_html__( 'Could not activate plugin PostFinance Checkout.', 'woo-postfinancecheckout' ),
+				esc_html__( 'Could not activate plugin postfinancecheckout.', 'woo-postfinancecheckout' ),
 				array( 'back_link' => true )
 			);
 			return;
@@ -286,7 +286,7 @@ class WC_PostFinanceCheckout_Migration {
 	public static function plugin_row_meta( $links, $file ) {
 		if ( WC_POSTFINANCECHECKOUT_PLUGIN_BASENAME === $file ) {
 			$row_meta = array(
-				'docs' => '<a href="https://plugin-documentation.postfinance-checkout.ch/pfpayments/woocommerce/3.4.11/docs/en/documentation.html" aria-label="' . esc_html__( 'View Documentation', 'woo-postfinancecheckout' ) . '">' . esc_html__( 'Documentation', 'woo-postfinancecheckout' ) . '</a>',
+				'docs' => '<a href="https://plugin-documentation.postfinance-checkout.ch/pfpayments/woocommerce/3.4.12/docs/en/documentation.html" aria-label="' . esc_html__( 'View Documentation', 'woo-postfinancecheckout' ) . '">' . esc_html__( 'Documentation', 'woo-postfinancecheckout' ) . '</a>',
 			);
 
 			return array_merge( $links, $row_meta );

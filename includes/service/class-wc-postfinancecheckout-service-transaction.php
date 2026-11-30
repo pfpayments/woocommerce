@@ -17,7 +17,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * This service provides functions to deal with PostFinance Checkout transactions.
+ * This service provides functions to deal with postfinancecheckout transactions.
  */
 class WC_PostFinanceCheckout_Service_Transaction extends WC_PostFinanceCheckout_Service_Abstract {
 
@@ -230,7 +230,7 @@ class WC_PostFinanceCheckout_Service_Transaction extends WC_PostFinanceCheckout_
 
 
 	/**
-	 * Returns the URL to PostFinance Checkout's JavaScript library that is necessary to display the payment form.
+	 * Returns the URL to postfinancecheckout's JavaScript library that is necessary to display the payment form.
 	 *
 	 * @param int $space_id space id.
 	 * @param int $transaction_id transaction id.
@@ -550,6 +550,10 @@ class WC_PostFinanceCheckout_Service_Transaction extends WC_PostFinanceCheckout_
 				$this->assemble_order_transaction_data( $order, $pending_transaction );
 				$pending_transaction->setAllowedPaymentMethodConfigurations( array( $method_configuration_id ) );
 				$pending_transaction = apply_filters( 'wc_postfinancecheckout_modify_confirm_transaction', $pending_transaction, $order ); //phpcs:ignore
+				if ( WC_PostFinanceCheckout_Helper::is_gdpr_mode_enabled() ) {
+					// In GDPR mode the customer id is never sent to the platform, not even on confirmation.
+					$pending_transaction->setCustomerId( null );
+				}
 
 				$this->add_performance_metrics_headers( $this->get_transaction_service()->getApiClient() );
 
@@ -867,6 +871,7 @@ class WC_PostFinanceCheckout_Service_Transaction extends WC_PostFinanceCheckout_
 		}
 		$this->assemble_order_transaction_data( $order, $create_transaction );
 		$create_transaction = apply_filters( 'wc_postfinancecheckout_modify_order_create_transaction', $create_transaction, $order ); //phpcs:ignore
+		$this->remove_personal_data_if_gdpr_mode( $create_transaction );
 
 		$transaction = $this->get_transaction_service()->create( $space_id, $create_transaction );
 		$this->store_performance_metric( 'transaction_create', microtime( true ), $transaction->getId() );
@@ -900,6 +905,7 @@ class WC_PostFinanceCheckout_Service_Transaction extends WC_PostFinanceCheckout_
 		}
 		$this->assemble_session_transaction_data( $create_transaction );
 		$create_transaction = apply_filters( 'wc_postfinancecheckout_modify_session_create_transaction', $create_transaction ); //phpcs:ignore
+		$this->remove_personal_data_if_gdpr_mode( $create_transaction );
 
 		$transaction = $this->get_transaction_service()->create( $space_id, $create_transaction );
 		$this->store_performance_metric( 'transaction_create', microtime( true ), $transaction->getId() );
@@ -998,6 +1004,7 @@ class WC_PostFinanceCheckout_Service_Transaction extends WC_PostFinanceCheckout_
 				$pending_transaction->setVersion( $transaction->getVersion() );
 				$this->assemble_order_transaction_data( $order, $pending_transaction );
 				$pending_transaction = apply_filters( 'wc_postfinancecheckout_modify_order_pending_transaction', $pending_transaction, $order ); //phpcs:ignore
+				$this->remove_personal_data_if_gdpr_mode( $pending_transaction );
 
 				$updated_transaction = $this->get_transaction_service()->update( $space_id, $pending_transaction );
 				$this->store_performance_metric( 'transaction_update', microtime( true ), $updated_transaction->getId() );
@@ -1038,6 +1045,7 @@ class WC_PostFinanceCheckout_Service_Transaction extends WC_PostFinanceCheckout_
 				$pending_transaction->setVersion( $transaction->getVersion() );
 				$this->assemble_session_transaction_data( $pending_transaction );
 				$pending_transaction = apply_filters( 'wc_postfinancecheckout_modify_session_pending_transaction', $pending_transaction ); //phpcs:ignore
+				$this->remove_personal_data_if_gdpr_mode( $pending_transaction );
 
 				$updated_transaction = $this->get_transaction_service()->update( $space_id, $pending_transaction );
 				$this->store_performance_metric( 'transaction_update', microtime( true ), $updated_transaction->getId() );
@@ -1197,6 +1205,47 @@ class WC_PostFinanceCheckout_Service_Transaction extends WC_PostFinanceCheckout_
 		}
 
 		return $current;
+	}
+
+	/**
+	 * Removes the customer's personal data from a transaction that is not yet confirmed, if GDPR mode is enabled.
+	 *
+	 * The personal data is sent to the portal only when the transaction is confirmed (see confirm_transaction).
+	 * The billing and shipping countries are kept, as they are needed to determine the available payment methods.
+	 *
+	 * @param \PostFinanceCheckout\Sdk\Model\AbstractTransactionPending $transaction transaction.
+	 * @return void
+	 */
+	protected function remove_personal_data_if_gdpr_mode( \PostFinanceCheckout\Sdk\Model\AbstractTransactionPending $transaction ) {
+		if ( ! WC_PostFinanceCheckout_Helper::is_gdpr_mode_enabled() ) {
+			return;
+		}
+
+		$transaction->setBillingAddress( $this->get_country_only_address( $transaction->getBillingAddress() ) );
+		$transaction->setShippingAddress( $this->get_country_only_address( $transaction->getShippingAddress() ) );
+		$transaction->setCustomerEmailAddress( null );
+		$transaction->setCustomerId( null );
+
+		$meta_data = $transaction->getMetaData();
+		if ( is_array( $meta_data ) ) {
+			unset( $meta_data['customerNotes'] );
+			$transaction->setMetaData( empty( $meta_data ) ? null : $meta_data );
+		}
+	}
+
+	/**
+	 * Returns a copy of the given address that only contains the country.
+	 *
+	 * @param \PostFinanceCheckout\Sdk\Model\AddressCreate|null $address address.
+	 * @return \PostFinanceCheckout\Sdk\Model\AddressCreate|null
+	 */
+	protected function get_country_only_address( $address ) {
+		if ( is_null( $address ) || empty( $address->getCountry() ) ) {
+			return null;
+		}
+		$country_only_address = new \PostFinanceCheckout\Sdk\Model\AddressCreate();
+		$country_only_address->setCountry( $address->getCountry() );
+		return $country_only_address;
 	}
 
 	/**

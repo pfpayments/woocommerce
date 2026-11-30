@@ -29,7 +29,7 @@ class WC_PostFinanceCheckout_Admin_Settings_Page extends WC_Settings_Page {
 	 */
 	public function __construct() {
 		$this->id = 'postfinancecheckout';
-		$this->label = __( 'PostFinance Checkout', 'woo-postfinancecheckout' );
+		$this->label = __( 'postfinancecheckout', 'woo-postfinancecheckout' );
 
 		add_filter(
 			'woocommerce_settings_tabs_array',
@@ -55,7 +55,7 @@ class WC_PostFinanceCheckout_Admin_Settings_Page extends WC_Settings_Page {
 	 * @return mixed $settings_tabs
 	 */
 	public function add_settings_tab( $settings_tabs ) {
-		$settings_tabs[ $this->id ] = 'PostFinance Checkout';
+		$settings_tabs[ $this->id ] = 'postfinancecheckout';
 		return $settings_tabs;
 	}
 
@@ -207,7 +207,7 @@ class WC_PostFinanceCheckout_Admin_Settings_Page extends WC_Settings_Page {
 		$settings = array(
 			array(
 				'links' => array(
-					'https://plugin-documentation.postfinance-checkout.ch/pfpayments/woocommerce/3.4.11/docs/en/documentation.html' => esc_html__( 'Documentation', 'woo-postfinancecheckout' ),
+					'https://plugin-documentation.postfinance-checkout.ch/pfpayments/woocommerce/3.4.12/docs/en/documentation.html' => esc_html__( 'Documentation', 'woo-postfinancecheckout' ),
 					'https://checkout.postfinance.ch/en-ch/user/signup' => esc_html__( 'Sign Up', 'woo-postfinancecheckout' ),
 				),
 				'type'  => 'postfinancecheckout_links',
@@ -358,6 +358,26 @@ class WC_PostFinanceCheckout_Admin_Settings_Page extends WC_Settings_Page {
 			array(
 				'type' => 'sectionend',
 				'id' => 'integration_options',
+			),
+
+			array(
+				'title' => esc_html__( 'Privacy Options', 'woo-postfinancecheckout' ),
+				'type' => 'title',
+				'id' => 'privacy_options',
+			),
+
+			array(
+				'title' => esc_html__( 'GDPR Mode', 'woo-postfinancecheckout' ),
+				'desc' => esc_html__( 'When enabled: Customer data will not be shared with the postfinancecheckout platform when fetching available payment methods. Consequently, the shop may display payment methods that the customer cannot select as they are not available for that customer in the postfinancecheckout platform.', 'woo-postfinancecheckout' ),
+				'id' => WooCommerce_PostFinanceCheckout::POSTFINANCECHECKOUT_CK_GDPR_MODE,
+				'type' => 'checkbox',
+				'default' => 'no',
+				'css' => 'min-width:300px;',
+			),
+
+			array(
+				'type' => 'sectionend',
+				'id' => 'privacy_options',
 			),
 
 			array(

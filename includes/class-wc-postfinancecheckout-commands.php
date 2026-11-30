@@ -20,7 +20,7 @@ if ( class_exists( 'WP_CLI' ) && ! class_exists( 'WC_PostFinanceCheckout_Command
 
 	/**
 	 * Class WC_PostFinanceCheckout_Commands.
-	 * This class contains custom commands for PostFinance Checkout.
+	 * This class contains custom commands for postfinancecheckout.
 	 *
 	 * @class WC_PostFinanceCheckout_Commands
 	 */
@@ -54,7 +54,7 @@ if ( class_exists( 'WP_CLI' ) && ! class_exists( 'WC_PostFinanceCheckout_Command
 		}
 
 		/**
-		 * Initialize PostFinance Checkout settings.
+		 * Initialize postfinancecheckout settings.
 		 * It doesn't reset settings to default, it sets default settings if they haven't been initialized yet.
 		 *
 		 * ## EXAMPLE
@@ -81,7 +81,7 @@ if ( class_exists( 'WP_CLI' ) && ! class_exists( 'WC_PostFinanceCheckout_Command
 		}
 
 		/**
-		 * Create webhook URL and webhook listeners in the portal for PostFinance Checkout.
+		 * Create webhook URL and webhook listeners in the portal for postfinancecheckout.
 		 *
 		 * ## EXAMPLE
 		 *
@@ -102,7 +102,7 @@ if ( class_exists( 'WP_CLI' ) && ! class_exists( 'WC_PostFinanceCheckout_Command
 		}
 
 		/**
-		 * Synchronizes payment methods in the PostFinance Checkout from the portal.
+		 * Synchronizes payment methods in the postfinancecheckout from the portal.
 		 *
 		 * ## EXAMPLE
 		 *

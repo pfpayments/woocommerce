@@ -12,7 +12,7 @@ import React, {useEffect, useState, useCallback} from 'react';
 function PaymentPageComponent({paymentMethodConfigurationId, paymentPageUrl, eventRegistration}) {
 	const { onCheckoutSuccess } = eventRegistration;
 	// There's nothing to do here, as user will be redirect in the backend
-	// @see WC_WhiteLabelMachineName_Blocks_Support::process_payment()
+	// @see WC_PostFinanceCheckout_Blocks_Support::process_payment()
 }
 
 export default PaymentPageComponent;

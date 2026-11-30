@@ -72,7 +72,7 @@ class WC_PostFinanceCheckout_Service_Method_Configuration extends WC_PostFinance
 	}
 
 	/**
-	 * Synchronizes the payment method configurations from PostFinance Checkout.
+	 * Synchronizes the payment method configurations from postfinancecheckout.
 	 */
 	public function synchronize() {
 		$existing_found = array();

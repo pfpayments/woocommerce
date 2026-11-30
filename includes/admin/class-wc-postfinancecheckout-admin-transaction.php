@@ -60,7 +60,7 @@ class WC_PostFinanceCheckout_Admin_Transaction {
 			: 'shop_order';
 		add_meta_box(
 			'woocommerce-order-postfinancecheckout-transaction',
-			__( 'PostFinance Checkout Transaction', 'woo-postfinancecheckout' ),
+			__( 'postfinancecheckout Transaction', 'woo-postfinancecheckout' ),
 			array(
 				__CLASS__,
 				'output',
@@ -147,7 +147,7 @@ class WC_PostFinanceCheckout_Admin_Transaction {
 						<td class="value"><strong> <a
 								href="<?php printf( '%s', esc_url( self::get_transaction_url( $transaction_info ) ) ); ?>"
 								target="_blank">
-						<?php esc_html_e( 'View in PostFinance Checkout', 'woo-postfinancecheckout' ); ?>
+						<?php esc_html_e( 'View in postfinancecheckout', 'woo-postfinancecheckout' ); ?>
 					</a>
 						</strong></td>
 					</tr>

@@ -56,7 +56,7 @@ final class WC_PostFinanceCheckout_Blocks_Support extends AbstractPaymentMethodT
 	 */
 	public function get_payment_method_script_handles() {
 		$dependencies = array();
-		$version = '3.4.11';
+		$version = '3.4.12';
 		$asset_file = WooCommerce_PostFinanceCheckout::instance()->plugin_path() . '/assets/js/frontend/blocks/build/index.asset.php';
 
 		if ( file_exists( $asset_file ) ) {

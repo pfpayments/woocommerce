@@ -176,7 +176,7 @@ class WC_PostFinanceCheckout_Service_Webhook extends WC_PostFinanceCheckout_Serv
 	}
 
 	/**
-	 * Installs the necessary webhooks in PostFinance Checkout.
+	 * Installs the necessary webhooks in postfinancecheckout.
 	 */
 	public function install() {
 		$space_id = get_option( WooCommerce_PostFinanceCheckout::POSTFINANCECHECKOUT_CK_SPACE_ID );

@@ -1,7 +1,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PostFinance Checkout\n"
+"Project-Id-Version: postfinancecheckout\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date:2021-11-30 16:16+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE"
@@ -45,8 +45,8 @@ msgid "Woocommerce %s+ is required. (You're running version %s)"
 msgstr "Woocommerce %s+ ist erforderlich. (Sie verwenden die Version %s)"
 
 #: includes/class-wc-postfinancecheckout-migration.php:116
-msgid "Could not activate plugin PostFinance Checkout."
-msgstr "Das Plugin PostFinance Checkout konnte nicht aktiviert werden."
+msgid "Could not activate plugin postfinancecheckout."
+msgstr "Das Plugin postfinancecheckout konnte nicht aktiviert werden."
 
 #: includes/class-wc-postfinancecheckout-migration.php:118
 msgid "Please check the following requirements before activating:"
@@ -157,8 +157,8 @@ msgid "postfinancecheckout Documents"
 msgstr "postfinancecheckout Dokumente"
 
 #: includes/admin/class-wc-postfinancecheckout-admin-document.php:202
-msgid "Could not fetch the document from PostFinance Checkout."
-msgstr "Das Dokument von PostFinance Checkout konnte nicht abgerufen werden."
+msgid "Could not fetch the document from postfinancecheckout."
+msgstr "Das Dokument von postfinancecheckout konnte nicht abgerufen werden."
 
 #: includes/admin/class-wc-postfinancecheckout-admin.php:133
 msgid "There is a completion/void in progress."
@@ -198,8 +198,8 @@ msgstr "Einstellungen"
 
 #: includes/admin/class-wc-postfinancecheckout-admin.php:256
 #: includes/admin/class-wc-postfinancecheckout-admin.php:267
-msgid "Send attribute to PostFinance Checkout"
-msgstr "Eigenschaft an PostFinance Checkout senden."
+msgid "Send attribute to postfinancecheckout"
+msgstr "Eigenschaft an postfinancecheckout senden."
 
 #: includes/admin/class-wc-postfinancecheckout-admin-refund.php:60
 msgid "There is a refund in progress."
@@ -326,8 +326,8 @@ msgid "Transaction"
 msgstr "Transaktion"
 
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:116
-msgid "View in PostFinance Checkout"
-msgstr "Ansicht in PostFinance Checkout"
+msgid "View in postfinancecheckout"
+msgstr "Ansicht in postfinancecheckout"
 
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:162
 msgid "Authorized"
@@ -377,7 +377,7 @@ msgstr "Die Konfiguration der Zahlungsmethode konnte nicht aktualisiert werden."
 msgid ""
 "Could not install webhooks, please check if the feature is active in your "
 "space."
-msgstr "Webhooks konnten nicht installiert werden, bitte prüfen Sie, ob die Funktion in Ihrem PostFinance Checkout Space aktiv ist."
+msgstr "Webhooks konnten nicht installiert werden, bitte prüfen Sie, ob die Funktion in Ihrem postfinancecheckout Space aktiv ist."
 
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:95
 msgid "Could not update the manual task list."
@@ -525,28 +525,28 @@ msgstr "Ansicht"
 
 #: views/admin-notices/round-subtotal-warning.php:15
 msgid ""
-"The PostFinance Checkout payment method are not available, if the taxes are rounded at "
+"The postfinancecheckout payment method are not available, if the taxes are rounded at "
 "subtotal level. Please disable the 'Round tax at subtotal level, instead of "
-"rounding per line' in the tax settings to enable the PostFinance Checkout payment methods."
-msgstr "Die PostFinance Checkout Zahlungsmethode ist nicht verfügbar, wenn die Steuern auf Zwischensummenebene gerundet werden."
+"rounding per line' in the tax settings to enable the postfinancecheckout payment methods."
+msgstr "Die postfinancecheckout Zahlungsmethode ist nicht verfügbar, wenn die Steuern auf Zwischensummenebene gerundet werden."
 "Bitte deaktivieren Sie in den Steuereinstellungen die Option Steuern auf Zwischensummenebene runden, anstatt pro Zeile zu runden,"
-"um die PostFinance Checkout-Zahlungsmethoden zu aktivieren."
+"um die postfinancecheckout-Zahlungsmethoden zu aktivieren."
 
 #: views/admin-notices/migration-failed.php:15
-msgid "There was an issue executing the migration for PostFinance Checkout."
-msgstr "Es gab ein Problem bei der Ausführung der Migration für PostFinance Checkout."
+msgid "There was an issue executing the migration for postfinancecheckout."
+msgstr "Es gab ein Problem bei der Ausführung der Migration für postfinancecheckout."
 
 #: views/admin-notices/plugin-deactivated.php:14
-msgid "PostFinance Checkout deactivated because it depends on WooCommerce."
-msgstr "PostFinance Checkout deaktiviert, weil es von WooCommerce abhängt."
+msgid "postfinancecheckout deactivated because it depends on WooCommerce."
+msgstr "postfinancecheckout deaktiviert, weil es von WooCommerce abhängt."
 
 #. Name of the plugin
-msgid "PostFinance Checkout"
-msgstr "PostFinance Checkout"
+msgid "postfinancecheckout"
+msgstr "postfinancecheckout"
 
 #. Description of the plugin
-msgid "Process WooCommerce payments with PostFinance Checkout."
-msgstr "Verarbeiten Sie WooCommerce-Zahlungen mit PostFinance Checkout."
+msgid "Process WooCommerce payments with postfinancecheckout."
+msgstr "Verarbeiten Sie WooCommerce-Zahlungen mit postfinancecheckout."
 
 #. URI of the plugin
 msgid "https://wordpress.org/plugins/woo-postfinancecheckout"
@@ -610,8 +610,8 @@ msgid "Integration Options"
 msgstr "Integrationsmöglichkeiten"
 
 #: views/admin-notices/round-subtotal-warning.php:15
-msgid "The PostFinance Checkout payment methods are not available, if the taxes are rounded at subtotal level. Please disable the 'Round tax at subtotal level, instead of rounding per line' in the tax settings to enable the PostFinance Checkout payment methods."
-msgstr "Die PostFinance Checkout Zahlungsarten sind nicht verfügbar, wenn die Steuern auf Zwischensummenebene gerundet werden. Bitte deaktivieren Sie die Option 'Steuern auf Zwischensummenebene runden, anstatt pro Zeile zu runden' in den Steuereinstellungen, um die PostFinance Checkout Zahlungsmethoden zu aktivieren."
+msgid "The postfinancecheckout payment methods are not available, if the taxes are rounded at subtotal level. Please disable the 'Round tax at subtotal level, instead of rounding per line' in the tax settings to enable the postfinancecheckout payment methods."
+msgstr "Die postfinancecheckout Zahlungsarten sind nicht verfügbar, wenn die Steuern auf Zwischensummenebene gerundet werden. Bitte deaktivieren Sie die Option 'Steuern auf Zwischensummenebene runden, anstatt pro Zeile zu runden' in den Steuereinstellungen, um die postfinancecheckout Zahlungsmethoden zu aktivieren."
 
 #: woocommerce-postfinancecheckout.php:296
 msgctxt "Order status"
@@ -641,10 +641,10 @@ msgstr[0] "Wartend <span class=\"count\">(%s)</span>"
 msgstr[1] "Wartende <span class=\"count\">(%s)</span>"
 
 #: woocommerce-postfinancecheckout.php:271
-msgid "PostFinance Checkout Processing <span class=\"count\">(%s)</span>"
-msgid_plural "PostFinance Checkout Processing <span class=\"count\">(%s)</span>"
-msgstr[0] "PostFinance Checkout Verarbeitung <span class=\"count\">(%s)</span>"
-msgstr[1] "PostFinance Checkout Verarbeitungen <span class=\"count\">(%s)</span>"
+msgid "postfinancecheckout Processing <span class=\"count\">(%s)</span>"
+msgid_plural "postfinancecheckout Processing <span class=\"count\">(%s)</span>"
+msgstr[0] "postfinancecheckout Verarbeitung <span class=\"count\">(%s)</span>"
+msgstr[1] "postfinancecheckout Verarbeitungen <span class=\"count\">(%s)</span>"
 
 #: includes/class-wc-postfinancecheckout-cron.php:31
 msgid "Every Five Minutes"
@@ -668,16 +668,16 @@ msgstr "Installieren Sie die PHP cUrl-Erweiterung oder stellen Sie sicher, dass 
 
 #: includes/admin/class-wc-postfinancecheckout-admin.php:262
 #: includes/admin/class-wc-postfinancecheckout-admin.php:270
-msgid "Should this product attribute be sent to PostFinance Checkout as line item attribute?"
-msgstr "Soll dieses Produktattribut als Positionsattribut an PostFinance Checkout gesendet werden?"
+msgid "Should this product attribute be sent to postfinancecheckout as line item attribute?"
+msgstr "Soll dieses Produktattribut als Positionsattribut an postfinancecheckout gesendet werden?"
 
 #: includes/admin/class-wc-postfinancecheckout-admin-document.php:93
-msgid "PostFinance Checkout Documents"
-msgstr "PostFinance Checkout Documents"
+msgid "postfinancecheckout Documents"
+msgstr "postfinancecheckout Documents"
 
 #: includes/admin/class-wc-postfinancecheckout-admin-transaction.php:43
-msgid "PostFinance Checkout Transaction"
-msgstr "PostFinance Checkout Transaction"
+msgid "postfinancecheckout Transaction"
+msgstr "postfinancecheckout Transaction"
 
 #: includes/class-wc-postfinancecheckout-gateway.php:143
 #: includes/admin/class-wc-postfinancecheckout-admin-notices.php:104
@@ -899,16 +899,16 @@ msgid "The token space and the configured space are not equal."
 msgstr "Der Tokenraum und der konfigurierte Raum sind nicht gleich."
 
 #: includes/class-wc-postfinancecheckout-subscription-gateway.php:152
-msgid "The PostFinance Checkout Space Id value is required."
-msgstr "Der Wert PostFinance Checkout Space Id ist erforderlich."
+msgid "The postfinancecheckout Space Id value is required."
+msgstr "Der Wert postfinancecheckout Space Id ist erforderlich."
 
 #: includes/class-wc-postfinancecheckout-subscription-gateway.php:154
-msgid "The PostFinance Checkout Space Id needs to be in the same space as configured in the main configuration."
-msgstr "Die PostFinance Checkout Space Id muss in demselben Space liegen, der in der Hauptkonfiguration konfiguriert wurde."
+msgid "The postfinancecheckout Space Id needs to be in the same space as configured in the main configuration."
+msgstr "Die postfinancecheckout Space Id muss in demselben Space liegen, der in der Hauptkonfiguration konfiguriert wurde."
 
 #: includes/class-wc-postfinancecheckout-subscription-gateway.php:157
-msgid "The PostFinance Checkout Token Id value is required."
-msgstr "Der Wert PostFinance Checkout Token Id ist erforderlich."
+msgid "The postfinancecheckout Token Id value is required."
+msgstr "Der Wert postfinancecheckout Token Id ist erforderlich."
 
 #: includes/class-wc-postfinancecheckout-subscription-gateway.php:232
 msgid "No Space Id is found."
@@ -959,8 +959,8 @@ msgid "Choose which WooCommerce order status should be used for each PostFinance
 msgstr "Wählen Sie aus, welcher WooCommerce-Bestellstatus für jeden PostFinanceCheckout-Transaktionsstatus verwendet werden soll."
 
 #: views/admin-notices/subscription-plugin-deactivate.php:11
-msgid "PostFinance Checkout Subscription plugin has been deactivated because subscriptions are now handled directly by the PostFinance Checkout plugin. You can safely remove the old plugin"
-msgstr "Das PostFinance Checkout Subscription-Plugin wurde deaktiviert, da Abonnements jetzt direkt vom PostFinance Checkout-Plugin verwaltet werden. Sie können das alte Plugin bedenkenlos entfernen."
+msgid "postfinancecheckout Subscription plugin has been deactivated because subscriptions are now handled directly by the postfinancecheckout plugin. You can safely remove the old plugin"
+msgstr "Das postfinancecheckout Subscription-Plugin wurde deaktiviert, da Abonnements jetzt direkt vom postfinancecheckout-Plugin verwaltet werden. Sie können das alte Plugin bedenkenlos entfernen."
 
 #: includes/class-wc-postfinancecheckout-blocks-support.php:67
 msgid "Loading payment method..."

@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * This class implements the PostFinance Checkout subscription gateways
+ * This class implements the postfinancecheckout subscription gateways
  */
 class WC_PostFinanceCheckout_Subscription_Gateway {
 
@@ -138,11 +138,11 @@ class WC_PostFinanceCheckout_Subscription_Gateway {
 			'post_meta' => array(
 				'_postfinancecheckout_subscription_space_id' => array(
 					'value' => get_post_meta( $subscription->get_id(), '_postfinancecheckout_subscription_space_id', true ),
-					'label' => 'PostFinance Checkout Space Id',
+					'label' => 'postfinancecheckout Space Id',
 				),
 				'_postfinancecheckout_subscription_token_id' => array(
 					'value' => get_post_meta( $subscription->get_id(), '_postfinancecheckout_subscription_token_id', true ),
-					'label' => 'PostFinance Checkout Token Id',
+					'label' => 'postfinancecheckout Token Id',
 				),
 			),
 		);
@@ -160,12 +160,12 @@ class WC_PostFinanceCheckout_Subscription_Gateway {
 	public function validate_subscription_payment_meta( $payment_method_id, $payment_meta ) {
 		if ( $this->gateway->id === $payment_method_id ) {
 			if ( ! isset( $payment_meta['post_meta']['_postfinancecheckout_subscription_space_id']['value'] ) || empty( $payment_meta['post_meta']['_postfinancecheckout_subscription_space_id']['value'] ) ) {
-				throw new Exception( esc_html__( 'The PostFinance Checkout Space Id value is required.', 'woo-postfinancecheckout' ) );
+				throw new Exception( esc_html__( 'The postfinancecheckout Space Id value is required.', 'woo-postfinancecheckout' ) );
 			} elseif ( get_option( WooCommerce_PostFinanceCheckout::POSTFINANCECHECKOUT_CK_SPACE_ID ) !== $payment_meta['post_meta']['_postfinancecheckout_subscription_space_id']['value'] ) {
-				throw new Exception( esc_html__( 'The PostFinance Checkout Space Id needs to be in the same space as configured in the main configuration.', 'woo-postfinancecheckout' ) );
+				throw new Exception( esc_html__( 'The postfinancecheckout Space Id needs to be in the same space as configured in the main configuration.', 'woo-postfinancecheckout' ) );
 			}
 			if ( ! isset( $payment_meta['post_meta']['_postfinancecheckout_subscription_token_id']['value'] ) || empty( $payment_meta['post_meta']['_postfinancecheckout_subscription_token_id']['value'] ) ) {
-				throw new Exception( esc_html__( 'The PostFinance Checkout Token Id value is required.', 'woo-postfinancecheckout' ) );
+				throw new Exception( esc_html__( 'The postfinancecheckout Token Id value is required.', 'woo-postfinancecheckout' ) );
 			}
 		}
 	}
