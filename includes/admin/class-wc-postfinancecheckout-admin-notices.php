@@ -6,11 +6,11 @@
  * Domain Path: /languages/
  *
  * PostFinanceCheckout
- * This plugin will add support for all PostFinanceCheckout payments methods and connect the PostFinanceCheckout servers to your WooCommerce webshop (https://postfinance.ch/en/business/products/e-commerce/postfinance-checkout-all-in-one.html).
+ * This plugin will add support for all PostFinanceCheckout payments methods and connect the PostFinanceCheckout servers to your WooCommerce webshop (https://www.postfinance.ch/en/business/products/payment-collection/online-shop.html).
  *
  * @category Class
  * @package  PostFinanceCheckout
- * @author   PostFinance Ltd (https://postfinance.ch/en/business/products/e-commerce/postfinance-checkout-all-in-one.html)
+ * @author   PostFinance Ltd (https://www.postfinance.ch/en/business/products/payment-collection/online-shop.html)
  * @license  http://www.apache.org/licenses/LICENSE-2.0 Apache Software License (ASL 2.0)
  */
 
@@ -39,6 +39,13 @@ class WC_PostFinanceCheckout_Admin_Notices {
 			array(
 				__CLASS__,
 				'round_subtotal_notices',
+			)
+		);
+		add_action(
+			'admin_notices',
+			array(
+				__CLASS__,
+				'missing_tables_notices',
 			)
 		);
 	}
@@ -96,7 +103,29 @@ class WC_PostFinanceCheckout_Admin_Notices {
 	 * @return void
 	 */
 	public static function migration_failed_notices() {
+		$migration_error = WC_PostFinanceCheckout_Migration::get_migration_error();
 		require_once WC_POSTFINANCECHECKOUT_ABSPATH . 'views/admin-notices/migration-failed.php';
+	}
+
+	/**
+	 * Notice for required plugin tables that are missing although no migration is pending.
+	 *
+	 * @return void
+	 */
+	public static function missing_tables_notices() {
+		// A failed migration already shows its own notice.
+		if ( null !== WC_PostFinanceCheckout_Migration::get_migration_error() || ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+		try {
+			$missing_tables = WC_PostFinanceCheckout_Migration::get_missing_tables();
+		} catch ( Exception $e ) {
+			return;
+		}
+		if ( empty( $missing_tables ) ) {
+			return;
+		}
+		require_once WC_POSTFINANCECHECKOUT_ABSPATH . 'views/admin-notices/missing-tables.php';
 	}
 
 	/**

@@ -6,11 +6,11 @@
  * Domain Path: /languages/
  *
  * PostFinanceCheckout
- * This plugin will add support for all PostFinanceCheckout payments methods and connect the PostFinanceCheckout servers to your WooCommerce webshop (https://postfinance.ch/en/business/products/e-commerce/postfinance-checkout-all-in-one.html).
+ * This plugin will add support for all PostFinanceCheckout payments methods and connect the PostFinanceCheckout servers to your WooCommerce webshop (https://www.postfinance.ch/en/business/products/payment-collection/online-shop.html).
  *
  * @category Class
  * @package  PostFinanceCheckout
- * @author   PostFinance Ltd (https://postfinance.ch/en/business/products/e-commerce/postfinance-checkout-all-in-one.html)
+ * @author   PostFinance Ltd (https://www.postfinance.ch/en/business/products/payment-collection/online-shop.html)
  * @license  http://www.apache.org/licenses/LICENSE-2.0 Apache Software License (ASL 2.0)
  */
 
@@ -57,7 +57,30 @@ class WC_PostFinanceCheckout_Migration {
 		'1.0.10' => 'update_1_0_10_remove_previous_min_version',
 		'1.0.11' => 'update_1_0_11_enforce_signed_webhook_listeners',
 		'1.0.12' => 'update_1_0_12_clear_language_cache',
+		'1.0.13' => 'update_1_0_13_repair_table_names',
 	);
+
+	/**
+	 * Tables the plugin needs, without the WordPress table prefix.
+	 *
+	 * @var string[]
+	 */
+	private static $required_tables = array(
+		'postfinancecheckout_attribute_options',
+		'postfinancecheckout_completion_job',
+		'postfinancecheckout_method_config',
+		'postfinancecheckout_refund_job',
+		'postfinancecheckout_token_info',
+		'postfinancecheckout_transaction_info',
+		'postfinancecheckout_void_job',
+	);
+
+	/**
+	 * Message of the last failed migration in this request, shown in the admin notice.
+	 *
+	 * @var string|null
+	 */
+	private static $migration_error = null;
 
 	/**
 	 * Hook in tabs.
@@ -117,8 +140,11 @@ class WC_PostFinanceCheckout_Migration {
 
 				foreach ( $blog_ids as $blog_id ) {
 					switch_to_blog( $blog_id );
-					self::migrate_db();
-					restore_current_blog();
+					try {
+						self::migrate_db();
+					} finally {
+						restore_current_blog();
+					}
 				}
 				return;
 			}
@@ -207,18 +233,42 @@ class WC_PostFinanceCheckout_Migration {
 
 	/**
 	 * Migrate the database
+	 *
+	 * The stored version is only raised after a migration step completed without error,
+	 * so a failed step is retried on the next request.
+	 *
+	 * @throws Exception If a migration step fails.
 	 */
 	private static function migrate_db() {
+		global $wpdb;
 		$current_version = get_option( self::POSTFINANCECHECKOUT_CK_DB_VERSION, 0 );
 		foreach ( self::$db_migrations as $version => $function_name ) {
 			if ( version_compare( $current_version, $version, '<' ) ) {
 
-				call_user_func(
-					array(
-						__CLASS__,
-						$function_name,
-					)
-				);
+				try {
+					$wpdb->flush();
+					call_user_func(
+						array(
+							__CLASS__,
+							$function_name,
+						)
+					);
+					// Catch database errors of a last query that the step did not check itself.
+					if ( '' !== $wpdb->last_error ) {
+						throw new Exception( esc_html( $wpdb->last_error ) );
+					}
+				} catch ( Throwable $e ) {
+					throw new Exception(
+						sprintf(
+							'Database migration %s (%s) failed: %s',
+							esc_html( $version ),
+							esc_html( $function_name ),
+							esc_html( $e->getMessage() )
+						),
+						0,
+						$e //phpcs:ignore
+					);
+				}
 
 				update_option( self::POSTFINANCECHECKOUT_CK_DB_VERSION, $version );
 				$current_version = $version;
@@ -263,7 +313,11 @@ class WC_PostFinanceCheckout_Migration {
 				// We migrate the Db for all blogs.
 				self::install_db( true );
 			}
-		} catch ( Exception $e ) {
+		} catch ( Throwable $e ) {
+			self::$migration_error = $e->getMessage();
+			if ( function_exists( 'wc_get_logger' ) ) {
+				wc_get_logger()->error( wp_specialchars_decode( $e->getMessage(), ENT_QUOTES ), array( 'source' => 'woo-postfinancecheckout' ) );
+			}
 			if ( is_admin() ) {
 				add_action(
 					'admin_notices',
@@ -277,6 +331,38 @@ class WC_PostFinanceCheckout_Migration {
 	}
 
 	/**
+	 * Message of the migration that failed in this request, if any.
+	 *
+	 * @return string|null
+	 */
+	public static function get_migration_error() {
+		return self::$migration_error;
+	}
+
+	/**
+	 * Required plugin tables that are missing in the database of the current blog.
+	 *
+	 * @return string[] Full table names.
+	 * @throws Exception If the database cannot be queried.
+	 */
+	public static function get_missing_tables() {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$existing = $wpdb->get_col( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $wpdb->prefix . 'postfinancecheckout_' ) . '%' ) );
+		if ( '' !== $wpdb->last_error ) {
+			throw new Exception( esc_html( 'Could not list the plugin tables: ' . $wpdb->last_error ) );
+		}
+		$existing = array_map( 'strtolower', $existing );
+		$missing = array();
+		foreach ( self::$required_tables as $table ) {
+			if ( ! in_array( strtolower( $wpdb->prefix . $table ), $existing, true ) ) {
+				$missing[] = $wpdb->prefix . $table;
+			}
+		}
+		return $missing;
+	}
+
+	/**
 	 * Show row meta on the plugin screen.
 	 *
 	 * @param   mixed $links Plugin Row Meta.
@@ -286,7 +372,7 @@ class WC_PostFinanceCheckout_Migration {
 	public static function plugin_row_meta( $links, $file ) {
 		if ( WC_POSTFINANCECHECKOUT_PLUGIN_BASENAME === $file ) {
 			$row_meta = array(
-				'docs' => '<a href="https://plugin-documentation.postfinance-checkout.ch/pfpayments/woocommerce/3.4.12/docs/en/documentation.html" aria-label="' . esc_html__( 'View Documentation', 'woo-postfinancecheckout' ) . '">' . esc_html__( 'Documentation', 'woo-postfinancecheckout' ) . '</a>',
+				'docs' => '<a href="https://plugin-documentation.postfinance-checkout.ch/pfpayments/woocommerce/3.4.13/docs/en/documentation.html" aria-label="' . esc_html__( 'View Documentation', 'woo-postfinancecheckout' ) . '">' . esc_html__( 'Documentation', 'woo-postfinancecheckout' ) . '</a>',
 			);
 
 			return array_merge( $links, $row_meta );
@@ -638,10 +724,19 @@ class WC_PostFinanceCheckout_Migration {
 	 * @throws Exception Exception.
 	 */
 	public static function update_1_0_6_shorten_table_names() {
+		self::rename_tables( self::get_1_0_6_table_rename_map() );
+	}
+
+	/**
+	 * Table renames of update 1.0.6.
+	 *
+	 * @return array Old table names => new table names.
+	 */
+	private static function get_1_0_6_table_rename_map() {
 		global $wpdb;
 		// old table names format => new table names format.
 		$table_prefix = self::POSTFINANCECHECKOUT_DEPRECATED_TABLE_PREFIX;
-		$table_rename_map = array(
+		return array(
 			"{$wpdb->prefix}{$table_prefix}woocommerce_postfinancecheckout_attribute_options" => "{$wpdb->prefix}{$table_prefix}postfinancecheckout_attribute_options",
 			"{$wpdb->prefix}{$table_prefix}woocommerce_postfinancecheckout_completion_job" => "{$wpdb->prefix}{$table_prefix}postfinancecheckout_completion_job",
 			"{$wpdb->prefix}{$table_prefix}woocommerce_postfinancecheckout_method_configuration" => "{$wpdb->prefix}{$table_prefix}postfinancecheckout_method_config",
@@ -650,8 +745,6 @@ class WC_PostFinanceCheckout_Migration {
 			"{$wpdb->prefix}{$table_prefix}woocommerce_postfinancecheckout_transaction_info" => "{$wpdb->prefix}{$table_prefix}postfinancecheckout_transaction_info",
 			"{$wpdb->prefix}{$table_prefix}woocommerce_postfinancecheckout_void_job" => "{$wpdb->prefix}{$table_prefix}postfinancecheckout_void_job",
 		);
-
-		self::rename_tables( $table_rename_map );
 	}
 
 
@@ -665,10 +758,20 @@ class WC_PostFinanceCheckout_Migration {
 	 * @throws Exception Exception.
 	 */
 	public static function update_1_0_7_migrate_plugin_name_and_tables() {
+		self::rename_tables( self::get_1_0_7_table_rename_map() );
+		self::assert_required_tables_exist();
+	}
+
+	/**
+	 * Table renames of update 1.0.7.
+	 *
+	 * @return array Old table names => new table names.
+	 */
+	private static function get_1_0_7_table_rename_map() {
 		global $wpdb;
 		// old table names format => new table names format.
 		$table_prefix = self::POSTFINANCECHECKOUT_DEPRECATED_TABLE_PREFIX;
-		$table_rename_map = array(
+		return array(
 			"{$wpdb->prefix}{$table_prefix}postfinancecheckout_attribute_options" => "{$wpdb->prefix}postfinancecheckout_attribute_options",
 			"{$wpdb->prefix}{$table_prefix}postfinancecheckout_completion_job" => "{$wpdb->prefix}postfinancecheckout_completion_job",
 			"{$wpdb->prefix}{$table_prefix}postfinancecheckout_method_config" => "{$wpdb->prefix}postfinancecheckout_method_config",
@@ -677,7 +780,6 @@ class WC_PostFinanceCheckout_Migration {
 			"{$wpdb->prefix}{$table_prefix}postfinancecheckout_transaction_info" => "{$wpdb->prefix}postfinancecheckout_transaction_info",
 			"{$wpdb->prefix}{$table_prefix}postfinancecheckout_void_job" => "{$wpdb->prefix}postfinancecheckout_void_job",
 		);
-		self::rename_tables( $table_rename_map );
 	}
 
 	/**
@@ -704,45 +806,66 @@ class WC_PostFinanceCheckout_Migration {
 	/**
 	 * Rename tables based on the mapping.
 	 *
+	 * Tables whose old name does not exist are skipped, so the renames can be run again safely.
+	 *
 	 * @param array $table_rename_map Array of old table names => new table names.
-	 * @throws Exception Exception.
+	 * @throws Exception If a table lookup or rename fails.
 	 */
 	private static function rename_tables( $table_rename_map ) {
 		global $wpdb;
-		// rollback table rename if there are issues.
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Values are escaped in $wpdb->prepare.
-		$wpdb->query( 'START TRANSACTION' ); //phpcs:ignore
-		// phpcs:enable WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter.
-		$table_stament = 'Tables_in_' . $wpdb->dbname;
 
 		foreach ( $table_rename_map as $old_table_name => $new_table_name ) {
-			// check old table exists.
-			// phpcs:disable WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Values are escaped in $wpdb->prepare.
-			$old_table_result = $wpdb->get_row(
-				$wpdb->prepare( "SHOW TABLES WHERE $table_stament = %s", $old_table_name )
-			);
-			// phpcs:enable WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter.
+			if ( ! self::table_exists( $old_table_name ) ) {
+				continue;
+			}
 
-			if ( $old_table_result ) {
-				// check new table doesn't exist, if it does there's a problem!.
-				// phpcs:disable WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Values are escaped in $wpdb->prepare.
-				$new_table_result = $wpdb->get_row(
-					$wpdb->prepare( "SHOW TABLES WHERE $table_stament = %s", $new_table_name )
-				);
-				// phpcs:enable WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter.
-
-				if ( ! $new_table_result ) {
-					// phpcs:disable WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Values are escaped in $wpdb->prepare.
-					$result = $wpdb->query( "RENAME TABLE $old_table_name TO $new_table_name" );
-					// phpcs:enable WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter.
-					if ( false === $result ) {
-						throw new Exception( esc_html( $wpdb->last_error ) );
-					}
+			if ( self::table_exists( $new_table_name ) ) {
+				// Both tables exist: renaming would overwrite data, so leave it to the merchant to resolve.
+				if ( function_exists( 'wc_get_logger' ) ) {
+					wc_get_logger()->warning(
+						sprintf( 'Table %s was not renamed to %s, because %s already exists.', $old_table_name, $new_table_name, $new_table_name ),
+						array( 'source' => 'woo-postfinancecheckout' )
+					);
 				}
+				continue;
+			}
+
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names are built from the WordPress prefix and constants.
+			$result = $wpdb->query( "RENAME TABLE `$old_table_name` TO `$new_table_name`" );
+			// phpcs:enable WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter.
+			if ( false === $result ) {
+				throw new Exception( esc_html( sprintf( 'Could not rename table %s to %s: %s', $old_table_name, $new_table_name, $wpdb->last_error ) ) );
 			}
 		}
+	}
 
-		$wpdb->query( 'COMMIT' ); //phpcs:ignore
+	/**
+	 * Check whether a table exists in the current database.
+	 *
+	 * @param string $table_name Full table name.
+	 * @return bool
+	 * @throws Exception If the database cannot be queried.
+	 */
+	private static function table_exists( $table_name ) {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$result = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table_name ) ) );
+		if ( '' !== $wpdb->last_error ) {
+			throw new Exception( esc_html( sprintf( 'Could not check whether table %s exists: %s', $table_name, $wpdb->last_error ) ) );
+		}
+		return null !== $result;
+	}
+
+	/**
+	 * Fail the migration if a required table is missing.
+	 *
+	 * @throws Exception If a required table is missing.
+	 */
+	private static function assert_required_tables_exist() {
+		$missing = self::get_missing_tables();
+		if ( ! empty( $missing ) ) {
+			throw new Exception( esc_html( 'Required tables are missing: ' . implode( ', ', $missing ) ) );
+		}
 	}
 
 	/**
@@ -785,6 +908,18 @@ class WC_PostFinanceCheckout_Migration {
 	 */
 	public static function update_1_0_12_clear_language_cache() {
 		WC_PostFinanceCheckout_Helper::instance()->delete_language_transient();
+	}
+
+	/**
+	 * Repair shops where updates 1.0.6 and 1.0.7 were marked as done without renaming the tables.
+	 * The renames skip tables that are already renamed, so this does nothing on healthy shops.
+	 *
+	 * @throws Exception If a rename fails or a required table is still missing.
+	 */
+	public static function update_1_0_13_repair_table_names() {
+		self::rename_tables( self::get_1_0_6_table_rename_map() );
+		self::rename_tables( self::get_1_0_7_table_rename_map() );
+		self::assert_required_tables_exist();
 	}
 }
 

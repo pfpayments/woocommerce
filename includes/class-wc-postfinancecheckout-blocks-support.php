@@ -6,11 +6,11 @@
  * Domain Path: /languages/
  *
  * PostFinanceCheckout
- * This plugin will add support for all PostFinanceCheckout payments methods and connect the PostFinanceCheckout servers to your WooCommerce webshop (https://postfinance.ch/en/business/products/e-commerce/postfinance-checkout-all-in-one.html).
+ * This plugin will add support for all PostFinanceCheckout payments methods and connect the PostFinanceCheckout servers to your WooCommerce webshop (https://www.postfinance.ch/en/business/products/payment-collection/online-shop.html).
  *
  * @category Class
  * @package  PostFinanceCheckout
- * @author   PostFinance Ltd (https://postfinance.ch/en/business/products/e-commerce/postfinance-checkout-all-in-one.html)
+ * @author   PostFinance Ltd (https://www.postfinance.ch/en/business/products/payment-collection/online-shop.html)
  * @license  http://www.apache.org/licenses/LICENSE-2.0 Apache Software License (ASL 2.0)
  */
 
@@ -56,7 +56,7 @@ final class WC_PostFinanceCheckout_Blocks_Support extends AbstractPaymentMethodT
 	 */
 	public function get_payment_method_script_handles() {
 		$dependencies = array();
-		$version = '3.4.12';
+		$version = '3.4.13';
 		$asset_file = WooCommerce_PostFinanceCheckout::instance()->plugin_path() . '/assets/js/frontend/blocks/build/index.asset.php';
 
 		if ( file_exists( $asset_file ) ) {

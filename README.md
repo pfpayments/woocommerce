@@ -1,7 +1,7 @@
 
 
 # postfinancecheckout
-This repository contains the postfinancecheckout plugin that enables WooCommerce to process payments with [postfinancecheckout](https://postfinance.ch/en/business/products/e-commerce/postfinance-checkout-all-in-one.html).
+This repository contains the postfinancecheckout plugin that enables WooCommerce to process payments with [postfinancecheckout](https://www.postfinance.ch/en/business/products/payment-collection/online-shop.html).
 
 ##### To use this extension, a [postfinancecheckout](https://checkout.postfinance.ch/en-ch/user/signup)  account is required.
 
@@ -14,11 +14,11 @@ This repository contains the postfinancecheckout plugin that enables WooCommerce
 
 ## Documentation
 
-* [Documentation](https://plugin-documentation.postfinance-checkout.ch/pfpayments/woocommerce/3.4.12/docs/en/documentation.html)
+* [Documentation](https://plugin-documentation.postfinance-checkout.ch/pfpayments/woocommerce/3.4.13/docs/en/documentation.html)
 
 ## Support
 
-Support queries can be issued on the [postfinancecheckout support site](https://www.postfinance.ch/en/business/support.html).
+Support queries can be issued on the [postfinancecheckout support site](https://www.postfinance.ch/en/support.html).
 
 ## Supported versions
 
@@ -31,7 +31,7 @@ ____________________________________________________________________________
 
 ## License
 
-Please see the [license file](https://github.com/pfpayments/woocommerce/blob/3.4.12/LICENSE) for more information.
+Please see the [license file](https://github.com/pfpayments/woocommerce/blob/3.4.13/LICENSE) for more information.
 
 ## Privacy Policy
 

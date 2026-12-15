@@ -3,9 +3,9 @@
  * Plugin Name: postfinancecheckout
  * Plugin URI: https://wordpress.org/plugins/woo-postfinance-checkout
  * Description: Process WooCommerce payments with postfinancecheckout.
- * Version: 3.4.12
+ * Version: 3.4.13
  * Author: PostFinance Ltd
- * Author URI: https://postfinance.ch/en/business/products/e-commerce/postfinance-checkout-all-in-one.html
+ * Author URI: https://www.postfinance.ch/en/business/products/payment-collection/online-shop.html
  * Text Domain: woo-postfinancecheckout
  * Domain Path: /languages/
  * Requires at least: 6.0
@@ -56,7 +56,7 @@ if ( ! class_exists( 'WooCommerce_PostFinanceCheckout' ) ) {
 		 *
 		 * @var string
 		 */
-		private $version = '3.4.12';
+		private $version = '3.4.13';
 
 		/**
 		 * The single instance of the class.

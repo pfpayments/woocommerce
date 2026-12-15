@@ -568,8 +568,8 @@ msgid "PostFinance Ltd"
 msgstr "PostFinance Ltd"
 
 #. Author URI of the plugin
-msgid "https://postfinance.ch/en/business/products/e-commerce/postfinance-checkout-all-in-one.html"
-msgstr "https://postfinance.ch/en/business/products/e-commerce/postfinance-checkout-all-in-one.html"
+msgid "https://www.postfinance.ch/en/business/products/payment-collection/online-shop.html"
+msgstr "https://www.postfinance.ch/en/business/products/payment-collection/online-shop.html"
 
 
 #: includes/admin/class-wc-postfinancecheckout-admin-settings-page.php:350
